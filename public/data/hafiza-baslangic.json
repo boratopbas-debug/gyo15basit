@@ -1,0 +1,1514 @@
+{
+ "kira-ADGYO-9A26": {
+  "id": "kira-ADGYO-9A26",
+  "tur": "kira",
+  "k": "ADGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1692605,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Yurt içi satışlar – Kira Gelirleri\" (kalan: bina satış gelirleri)",
+   "tutar": 329523315.0,
+   "oncekiTutar": 16542910.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1692605",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1692615"
+  }
+ },
+ "kira-AAGYO-9A26": {
+  "id": "kira-AAGYO-9A26",
+  "tur": "kira",
+  "k": "AAGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690231,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira Gelirleri\"",
+   "tutar": 327793474.0,
+   "oncekiTutar": 203329058.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690231",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690233"
+  }
+ },
+ "kira-AHSGY-9A26": {
+  "id": "kira-AHSGY-9A26",
+  "tur": "kira",
+  "k": "AHSGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690245,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\"",
+   "tutar": 100323714.0,
+   "oncekiTutar": 76216552.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690245",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690247"
+  }
+ },
+ "kira-AKFGY-9A26": {
+  "id": "kira-AKFGY-9A26",
+  "tur": "kira",
+  "k": "AKFGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1685980,
+  "oneri": {
+   "tip": "tamami",
+   "not": "Otel + Terminal Kadıköy + Yurt kira gelirleri (hasılatın tamamı)"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1685980",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1685985"
+  }
+ },
+ "kira-AKSGY-9A26": {
+  "id": "kira-AKSGY-9A26",
+  "tur": "kira",
+  "k": "AKSGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694356,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Akasya + Akbatı + diğer kira gelirleri (dipnot bin TL)",
+   "tutar": 3788933000.0,
+   "oncekiTutar": 3715652000.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694356",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694357"
+  }
+ },
+ "kira-AKMGY-9A26": {
+  "id": "kira-AKMGY-9A26",
+  "tur": "kira",
+  "k": "AKMGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694264,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Mağaza/depo kira + apart otel kira geliri (dipnot bin TL)",
+   "tutar": 899164000.0,
+   "oncekiTutar": 899120000.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694264",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694266"
+  }
+ },
+ "kira-ALGYO-9A26": {
+  "id": "kira-ALGYO-9A26",
+  "tur": "kira",
+  "k": "ALGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1688519,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\"",
+   "tutar": 540241332.0,
+   "oncekiTutar": 535765452.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1688519",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1688520"
+  }
+ },
+ "kontrol-ALGYO-kira6-9A26": {
+  "id": "kontrol-ALGYO-kira6-9A26",
+  "tur": "kontrol",
+  "k": "ALGYO",
+  "konu": "Veri kontrolü: kira6",
+  "donem": "9A26",
+  "raporIdx": 1688519,
+  "alan": "kira6",
+  "gerekce": "Son 6 ay kira (483,5 mn) hasılattan (458,3 mn) büyük, oran %105. Köprüdeki dönem düzeltmesi/yeniden sınıflama kaynaklı olabilir. Referans: son raporun kümülatif kira/hasılat oranı %100",
+  "oneri": {
+   "mevcut": 483456888.93901646,
+   "deger": 456704396.9530069,
+   "not": "Öneri: pencere hasılatı × son raporun kümülatif kira/hasılat oranı"
+  },
+  "kalicilik": "donem",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "Veri seti (basit.py)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1688519",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1688520"
+  }
+ },
+ "kira-ASGYO-9A26": {
+  "id": "kira-ASGYO-9A26",
+  "tur": "kira",
+  "k": "ASGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1689927,
+  "oneri": {
+   "tip": "tutar",
+   "not": "\"Konut kira gelirleri\" (kalan: tamamlanmış gayrimenkul satışları)",
+   "tutar": 124593020.0,
+   "oncekiTutar": 100395375.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1689927",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1689938"
+  }
+ },
+ "kira-ATAGY-9A26": {
+  "id": "kira-ATAGY-9A26",
+  "tur": "kira",
+  "k": "ATAGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690235,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\"",
+   "tutar": 37325253.0,
+   "oncekiTutar": 36531698.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690235",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690237"
+  }
+ },
+ "kira-AGYO-9A26": {
+  "id": "kira-AGYO-9A26",
+  "tur": "kira",
+  "k": "AGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694060,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\"",
+   "tutar": 286657414.0,
+   "oncekiTutar": 293612913.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694060",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694072"
+  }
+ },
+ "kira-AVGYO-9A26": {
+  "id": "kira-AVGYO-9A26",
+  "tur": "kira",
+  "k": "AVGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1695905,
+  "oneri": {
+   "tip": "tamami",
+   "not": "Hasılatın tamamı kira geliri"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1695905",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1695909"
+  }
+ },
+ "kira-AVPGY-9A26": {
+  "id": "kira-AVPGY-9A26",
+  "tur": "kira",
+  "k": "AVPGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1689972,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\" (kalan: konut satışları)",
+   "tutar": 2577540603.0,
+   "oncekiTutar": 2382585324.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1689972",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1689976"
+  }
+ },
+ "kira-BKRGY-9A26": {
+  "id": "kira-BKRGY-9A26",
+  "tur": "kira",
+  "k": "BKRGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690002,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\" — oran %15 eşiğinin hemen altında",
+   "tutar": 17523392.0,
+   "oncekiTutar": 90018801.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690002",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690007"
+  }
+ },
+ "kira-BASGZ-9A26": {
+  "id": "kira-BASGZ-9A26",
+  "tur": "kira",
+  "k": "BASGZ",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1688401,
+  "oneri": {
+   "tip": "sifir",
+   "not": "Hasılatın tamamı doğalgaz dağıtım/satış geliri; kira geliri yok"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1688401",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1688404"
+  }
+ },
+ "kira-BEGYO-9A26": {
+  "id": "kira-BEGYO-9A26",
+  "tur": "kira",
+  "k": "BEGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690128,
+  "oneri": {
+   "tip": "tamami",
+   "not": "9A26 dipnotunda kırılım yok. Stoklardaki azalış yalnızca 3,3 mn TL, gelir kaynakları Aqua Mall AVM + Metro kiraları; hasılat kira kabul edildi. FY25 PDF taranmış görüntü, doğrulanamadı."
+  },
+  "kalicilik": "kalici",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690128",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690131"
+  }
+ },
+ "kontrol-BEGYO-kira12-9A26": {
+  "id": "kontrol-BEGYO-kira12-9A26",
+  "tur": "kontrol",
+  "k": "BEGYO",
+  "konu": "Veri kontrolü: kira12",
+  "donem": "9A26",
+  "raporIdx": 1690128,
+  "alan": "kira12",
+  "gerekce": "Son 12 ay kira (136,2 mn) hasılattan (136,1 mn) büyük, oran %100. Köprüdeki dönem düzeltmesi/yeniden sınıflama kaynaklı olabilir. Referans: son raporun kümülatif kira/hasılat oranı %100",
+  "oneri": {
+   "mevcut": 136226757.874874,
+   "deger": 136136398.36871886,
+   "not": "Öneri: pencere hasılatı × son raporun kümülatif kira/hasılat oranı"
+  },
+  "kalicilik": "donem",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "Veri seti (basit.py)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690128",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690131"
+  }
+ },
+ "kira-DZGYO-9A26": {
+  "id": "kira-DZGYO-9A26",
+  "tur": "kira",
+  "k": "DZGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1686052,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira geliri\"",
+   "tutar": 201079087.0,
+   "oncekiTutar": 144023407.0,
+   "oncekiNot": "Elle kontrol: 9A26 aynı satır, 1 Ocak–30 Eylül 2025 sütunu: 144,023,407 (9A25 raporunda 111,016,401 × TÜFE ile tutarlı)"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1686052",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1686053"
+  }
+ },
+ "kira-DGGYO-9A26": {
+  "id": "kira-DGGYO-9A26",
+  "tur": "kira",
+  "k": "DGGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694236,
+  "oneri": {
+   "tip": "tamami",
+   "not": "Hasılatın tamamı kira geliri"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694236",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694242"
+  }
+ },
+ "kira-EGEGY-9A26": {
+  "id": "kira-EGEGY-9A26",
+  "tur": "kira",
+  "k": "EGEGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690218,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\" (hasılatın büyük kısmı konut satışı)",
+   "tutar": 11602124.0,
+   "oncekiTutar": 8610020.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690218",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690219"
+  }
+ },
+ "kira-EKGYO-9A26": {
+  "id": "kira-EKGYO-9A26",
+  "tur": "kira",
+  "k": "EKGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694500,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\" (bin TL) — hasılatın neredeyse tamamı konut/arsa satışı",
+   "tutar": 325930000.0,
+   "oncekiTutar": 244625000.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694500",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694502"
+  }
+ },
+ "kira-EYGYO-9A26": {
+  "id": "kira-EYGYO-9A26",
+  "tur": "kira",
+  "k": "EYGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1695865,
+  "oneri": {
+   "tip": "tutar",
+   "not": "\"Gayrimenkul Kira Geliri\"",
+   "tutar": 24539950.0,
+   "oncekiTutar": 14204347.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1695865",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1695867"
+  }
+ },
+ "kira-FZLGY-9A26": {
+  "id": "kira-FZLGY-9A26",
+  "tur": "kira",
+  "k": "FZLGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694372,
+  "oneri": {
+   "tip": "tutar",
+   "not": "\"Kira gelirleri\" (hasılatın büyük kısmı konut satışı)",
+   "tutar": 23648230.0,
+   "oncekiTutar": 58737332.99620948,
+   "oncekiNot": "Önceki yılın 9 aylık raporunun dipnotu × TÜFE (1.2973)"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694372",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694374"
+  }
+ },
+ "kira-HLGYO-9A26": {
+  "id": "kira-HLGYO-9A26",
+  "tur": "kira",
+  "k": "HLGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694222,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\" (kalan: proje konut/ticari ünite satışları)",
+   "tutar": 1596323167.0,
+   "oncekiTutar": 1688803138.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694222",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694227"
+  }
+ },
+ "kira-IDGYO-9A26": {
+  "id": "kira-IDGYO-9A26",
+  "tur": "kira",
+  "k": "IDGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690011,
+  "oneri": {
+   "tip": "tamami",
+   "not": "9A26 dipnotu sadece \"Yurtiçi satışlar\" diyor ve satış maliyeti 0. FY25 dipnotunda aynı kalem \"Kira gelirleri\" (3,65 mn TL) olduğundan kira kabul edildi."
+  },
+  "kalicilik": "kalici",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690011",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690022"
+  }
+ },
+ "kira-ISGYO-9A26": {
+  "id": "kira-ISGYO-9A26",
+  "tur": "kira",
+  "k": "ISGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1688356,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\"",
+   "tutar": 1632222400.0,
+   "oncekiTutar": 1634880778.0,
+   "oncekiNot": "Elle kontrol: 9A26 aynı satır, 1 Ocak–30 Eylül 2025 sütunu: 1.634.880.778"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1688356",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1688358"
+  }
+ },
+ "kira-KZBGY-9A26": {
+  "id": "kira-KZBGY-9A26",
+  "tur": "kira",
+  "k": "KZBGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694580,
+  "oneri": {
+   "tip": "sifir",
+   "not": "Dipnot: \"Grup'un hasılatlarının %99'u gayrimenkul ve arsa satışlarından\" — kira en fazla %1"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694580",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694584"
+  }
+ },
+ "kira-KLGYO-9A26": {
+  "id": "kira-KLGYO-9A26",
+  "tur": "kira",
+  "k": "KLGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1685525,
+  "oneri": {
+   "tip": "sifir",
+   "not": "Hasılat proje satışlarından oluşuyor (proje bazlı tablo); kira geliri yok"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1685525",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1685526"
+  }
+ },
+ "kira-KGYO-9A26": {
+  "id": "kira-KGYO-9A26",
+  "tur": "kira",
+  "k": "KGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1695322,
+  "oneri": {
+   "tip": "tutar",
+   "not": "\"Kira gelirleri\" (hasılatın büyük kısmı taahhüt/konut)",
+   "tutar": 45194465.0,
+   "oncekiTutar": 6880068.0,
+   "oncekiNot": "Elle kontrol: 9A26 hasılat dipnotu: \"Kira gelirleri 45.194.465 | 6.880.068\" (1 Ocak–30 Eylül 2025 sütunu)"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1695322",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1695342"
+  }
+ },
+ "kira-KRGYO-9A26": {
+  "id": "kira-KRGYO-9A26",
+  "tur": "kira",
+  "k": "KRGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1688584,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Devremülk/konut kira + yatırım amaçlı gayrimenkul kira geliri",
+   "tutar": 36060590.0,
+   "oncekiTutar": 35731542.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1688584",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1688586"
+  }
+ },
+ "kira-KZGYO-9A26": {
+  "id": "kira-KZGYO-9A26",
+  "tur": "kira",
+  "k": "KZGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1695995,
+  "oneri": {
+   "tip": "sifir",
+   "not": "Hasılatın tamamı bağlı ortaklığın otel İŞLETMECİLİĞİ geliri; kira geliri olarak sayılmadı. Kira sayılırsa filtreyi geçer."
+  },
+  "kalicilik": "kalici",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1695995",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1695996"
+  }
+ },
+ "kira-LXGYO-9A26": {
+  "id": "kira-LXGYO-9A26",
+  "tur": "kira",
+  "k": "LXGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1695378,
+  "oneri": {
+   "tip": "sifir",
+   "not": "Hasılat tamamen proje satışları (Nevbahar, Bahçeport)"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1695378",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1695382"
+  }
+ },
+ "kira-MRGYO-6A26": {
+  "id": "kira-MRGYO-6A26",
+  "tur": "kira",
+  "k": "MRGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "6A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1696000,
+  "oneri": {
+   "tip": "tamami",
+   "not": "\"Yurtiçi Satışlar (Kira Geliri)\" — hasılatın tamamı"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1696000",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1696005"
+  }
+ },
+ "kira-MHRGY-9A26": {
+  "id": "kira-MHRGY-9A26",
+  "tur": "kira",
+  "k": "MHRGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1688467,
+  "oneri": {
+   "tip": "tamami",
+   "not": "Dipnot sadece \"Yurtiçi satışlar\" diyor. Muhasebe politikasında tanımlı tek hasılat türü \"gayrimenkul kiralamalarından elde edilen kira gelirleri\", bu yüzden tamamı kira kabul edildi."
+  },
+  "kalicilik": "kalici",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1688467",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1688469"
+  }
+ },
+ "kira-MSGYO-9A26": {
+  "id": "kira-MSGYO-9A26",
+  "tur": "kira",
+  "k": "MSGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1687573,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Kira gelirleri − kira iadeleri",
+   "tutar": 124667559.0,
+   "oncekiTutar": 113016581.0,
+   "oncekiNot": "Elle kontrol: 9A26 dipnot: Kira Gelirleri 113.400.555 − Kira gelirlerinden iadeler 383.974 (2025 sütunu)"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1687573",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1687574"
+  }
+ },
+ "kira-NUGYO-9A26": {
+  "id": "kira-NUGYO-9A26",
+  "tur": "kira",
+  "k": "NUGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1688492,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\"",
+   "tutar": 161627493.0,
+   "oncekiTutar": 157744582.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1688492",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1688494"
+  }
+ },
+ "kira-OZKGY-9A26": {
+  "id": "kira-OZKGY-9A26",
+  "tur": "kira",
+  "k": "OZKGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1695976,
+  "oneri": {
+   "tip": "tutar",
+   "not": "\"Kira geliri\" (otelcilik geliri ve konut/ofis satışları hariç). Hasılatın 2,7 mlr TL'si otelcilik (işletme) geliri, kira sayılmadı.",
+   "tutar": 1123271504.0,
+   "oncekiTutar": 1014046302.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1695976",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1695981"
+  }
+ },
+ "kira-OZGYO-9A26": {
+  "id": "kira-OZGYO-9A26",
+  "tur": "kira",
+  "k": "OZGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1695814,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Kira gelirleri Türkiye + İngiltere",
+   "tutar": 171434255.0,
+   "oncekiTutar": 142096430.0,
+   "oncekiNot": "Elle kontrol: 9A26 aynı satırlar, 2025 sütunu: 105.583.502 + 36.512.928"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1695814",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1695817"
+  }
+ },
+ "kira-PAGYO-9A26": {
+  "id": "kira-PAGYO-9A26",
+  "tur": "kira",
+  "k": "PAGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694276,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Hasılat dipnotu: \"Kira gelirleri\"",
+   "tutar": 912987068.0,
+   "oncekiTutar": 868098269.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694276",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694283"
+  }
+ },
+ "kira-PSGYO-9A26": {
+  "id": "kira-PSGYO-9A26",
+  "tur": "kira",
+  "k": "PSGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1695850,
+  "oneri": {
+   "tip": "sifir",
+   "not": "9A26 dipnotunda yalnızca \"Yurtiçi satışlar\"; FY25 dipnotu bunları \"gayrimenkul satış gelirleri\" olarak tanımlıyor. Kira yok kabul edildi."
+  },
+  "kalicilik": "kalici",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1695850",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1695859"
+  }
+ },
+ "kira-PEKGY-6A26": {
+  "id": "kira-PEKGY-6A26",
+  "tur": "kira",
+  "k": "PEKGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "6A26",
+  "donemSonu": "2026-06-30",
+  "raporIdx": 1650711,
+  "oneri": {
+   "tip": "tutar",
+   "not": "\"Kira gelirleri\" (6A26)",
+   "tutar": 10482293.0,
+   "oncekiTutar": 88413066.0,
+   "oncekiNot": "Elle kontrol: 6A26 dipnot: \"Kira gelirleri 10.482.293 | 10.482.293 | 88.413.066 | 39.255.415\" — 1 Ocak–30 Haziran 2025 sütunu (9A26 raporu henüz yayımlanmadı)"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1650711",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1650712"
+  }
+ },
+ "kira-RYGYO-9A26": {
+  "id": "kira-RYGYO-9A26",
+  "tur": "kira",
+  "k": "RYGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1689011,
+  "oneri": {
+   "tip": "tutar",
+   "not": "9A26 dipnotunda \"Yurtiçi satışlar\" (depo/lojistik kiralama GYO'su). \"Diğer satışlar\" düşülerek kalan kira kabul edildi.",
+   "tutar": 3125308334.0,
+   "oncekiTutar": 3385042183.0,
+   "oncekiNot": "Elle kontrol: 9A26 aynı dipnot, 2025 sütunu: 3.403.131.665 − 18.089.482"
+  },
+  "kalicilik": "donem",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1689011",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1692546"
+  }
+ },
+ "kira-SVGYO-9A26": {
+  "id": "kira-SVGYO-9A26",
+  "tur": "kira",
+  "k": "SVGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1689091,
+  "oneri": {
+   "tip": "tamami",
+   "not": "Hasılatın tamamı kira geliri"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1689091",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1689092"
+  }
+ },
+ "kira-SRVGY-9A26": {
+  "id": "kira-SRVGY-9A26",
+  "tur": "kira",
+  "k": "SRVGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1693294,
+  "oneri": {
+   "tip": "tutar",
+   "not": "9A26 dipnotu sadece ülke kırılımı veriyor. FY25 kira geliri (1.390,6 mn TL) enflasyonla güncellenip 9/12 oranında dönemlendi.",
+   "tutar": 1296634225.0,
+   "oncekiTutar": 1296634225.0,
+   "oncekiNot": "Elle kontrol: 9A26 ve 9A25 dipnotlarında kira kırılımı yok (yalnızca ülke kırılımı), faaliyet raporunda tutar yok. 12 ay kira = FY25 kira × TÜFE."
+  },
+  "kalicilik": "donem",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1693294",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1693301"
+  }
+ },
+ "kira-SNGYO-9A26": {
+  "id": "kira-SNGYO-9A26",
+  "tur": "kira",
+  "k": "SNGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694585,
+  "oneri": {
+   "tip": "tutar",
+   "not": "9A26 dipnotunda kırılım yok. FY25 kira geliri (181,6 mn TL) enflasyonla güncellenip 9/12 oranında dönemlendi.",
+   "tutar": 163201220.5,
+   "oncekiTutar": 140466063.1995068,
+   "oncekiNot": "Elle kontrol: 9A25 faaliyet raporu: \"TOPLAM KİRA GELİRİ 108.274.323,41\" × TÜFE (1.2973)"
+  },
+  "kalicilik": "donem",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694585",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694587"
+  }
+ },
+ "kira-SURGY-9A26": {
+  "id": "kira-SURGY-9A26",
+  "tur": "kira",
+  "k": "SURGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690178,
+  "oneri": {
+   "tip": "sifir",
+   "not": "Hasılat 3 adet konut satışı"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690178",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690179"
+  }
+ },
+ "kira-SEGYO-9A26": {
+  "id": "kira-SEGYO-9A26",
+  "tur": "kira",
+  "k": "SEGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1692570,
+  "oneri": {
+   "tip": "tutar",
+   "not": "\"Gayrimenkul kira gelirleri\"",
+   "tutar": 172783918.0,
+   "oncekiTutar": 167513085.0,
+   "oncekiNot": "Elle kontrol: 9A26 dipnot: \"Gayrimenkul kira gelirleri 172.783.918 | 167.513.085\""
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1692570",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1692588"
+  }
+ },
+ "kira-TRGYO-9A26": {
+  "id": "kira-TRGYO-9A26",
+  "tur": "kira",
+  "k": "TRGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1695835,
+  "oneri": {
+   "tip": "tutar",
+   "not": "\"Kira gelirleri\" (dipnot bin TL)",
+   "tutar": 9214274000.0,
+   "oncekiTutar": 6671978000.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1695835",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1695836"
+  }
+ },
+ "kira-TDGYO-9A26": {
+  "id": "kira-TDGYO-9A26",
+  "tur": "kira",
+  "k": "TDGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690155,
+  "oneri": {
+   "tip": "sifir",
+   "not": "\"Proje satış gelirleri\"; kira yok"
+  },
+  "kalicilik": "kalici",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690155",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690157"
+  }
+ },
+ "kira-TSGYO-9A26": {
+  "id": "kira-TSGYO-9A26",
+  "tur": "kira",
+  "k": "TSGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1688450,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Pendorya + Fındıklı 1-2 + Divan Adana kira gelirleri",
+   "tutar": 201551326.0,
+   "oncekiTutar": 189696925.0,
+   "oncekiNot": "Elle kontrol: 9A26 karşılaştırmalı bölüm tablosu toplamı: 189.696.925"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1688450",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1688451"
+  }
+ },
+ "kira-VKGYO-9A26": {
+  "id": "kira-VKGYO-9A26",
+  "tur": "kira",
+  "k": "VKGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690169,
+  "oneri": {
+   "tip": "tutar",
+   "not": "\"Kira gelirleri\" (toplam hasılatta 513,8 mn TL mevduat faizi de var). Toplam Gelir = Hasılat alındı.",
+   "tutar": 666231256.0,
+   "oncekiTutar": 595598764.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690169",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690370"
+  }
+ },
+ "kira-VRGYO-9A26": {
+  "id": "kira-VRGYO-9A26",
+  "tur": "kira",
+  "k": "VRGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1689942,
+  "oneri": {
+   "tip": "sifir",
+   "not": "9A26 dipnotunda sadece \"Hasılat\"; FY25 dipnotunda tamamı \"Gayrimenkul Satış Gelirleri\". Kira yok kabul edildi."
+  },
+  "kalicilik": "kalici",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1689942",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1689945"
+  }
+ },
+ "kira-YGGYO-9A26": {
+  "id": "kira-YGGYO-9A26",
+  "tur": "kira",
+  "k": "YGGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1693463,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Bölüm raporlaması: Ankamall AVM + CP Ankara Otel (kiraya verilmiş) hasılatı. AVM hasılatında ortak alan/hizmet gelirleri de olabilir. Enerji bölümü hariç tutuldu.",
+   "tutar": 2699564404.0,
+   "oncekiTutar": 2716640840.8644133,
+   "oncekiNot": "Elle kontrol: 9A25 raporunda bölüm kırılımı yok; 9A25 hasılatı × FY25 AVM/hasılat oranı (%92.9)"
+  },
+  "kalicilik": "donem",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1693463",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1693464"
+  }
+ },
+ "kira-ZERGY-9A26": {
+  "id": "kira-ZERGY-9A26",
+  "tur": "kira",
+  "k": "ZERGY",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1689172,
+  "oneri": {
+   "tip": "sifir",
+   "not": "\"Yurtiçi satışlar\" (satılan mamul maliyetiyle); FY25 dipnotunda \"gayrimenkul satış gelirleri\". Kira yok."
+  },
+  "kalicilik": "kalici",
+  "durum": "bekliyor",
+  "onaylayan": null,
+  "tarih": null,
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-12-01",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1689172",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1689173"
+  }
+ },
+ "kira-ZGYO-9A26": {
+  "id": "kira-ZGYO-9A26",
+  "tur": "kira",
+  "k": "ZGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1690226,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Bilfen'den elde edilen kira gelirleri",
+   "tutar": 10847854.0,
+   "oncekiTutar": 10645211.0,
+   "oncekiNot": "Elle kontrol: 9A26 dipnot: \"Yurt İçi Satışlar (*) 10.847.854 | 4.041.018 | 10.645.211\" — (*) Bilfen kira geliri, 2025 sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1690226",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1690228"
+  }
+ },
+ "kira-ZRGYO-9A26": {
+  "id": "kira-ZRGYO-9A26",
+  "tur": "kira",
+  "k": "ZRGYO",
+  "konu": "Kira geliri tespiti",
+  "donem": "9A26",
+  "donemSonu": "2026-09-30",
+  "raporIdx": 1694045,
+  "oneri": {
+   "tip": "tutar",
+   "not": "Yurt içi + yurt dışı kira gelirleri",
+   "tutar": 2319623159.0,
+   "oncekiTutar": 2191727154.0,
+   "oncekiNot": "Son raporun hasılat dipnotu, önceki yıl sütunu"
+  },
+  "kalicilik": "donem",
+  "durum": "onaylandi",
+  "onaylayan": "İlk tarama (dipnotta açık kira kalemi)",
+  "tarih": "2026-11-11",
+  "olusturan": "İlk tarama (11.11.2026)",
+  "olusma": "2026-11-11",
+  "notlar": [],
+  "gecmis": [],
+  "kaynak": {
+   "rapor": "https://www.kap.org.tr/tr/Bildirim/1694045",
+   "faaliyet": "https://www.kap.org.tr/tr/Bildirim/1694055"
+  }
+ }
+}

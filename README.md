@@ -4,7 +4,25 @@ KAP'taki 54 GYO için OSG15 hesabında kullanılan ham veriler: piyasa değeri, 
 (dönen varlıklar, KV yükümlülükler), toplam yükümlülükler, toplam varlıklar, **kira geliri** ve **hasılat**.
 Akım kalemleri **son 12 / 6 / 3 ay** olarak verilir. Oranlar sitede ve Excel'de (formül olarak) hazır; eksik ya da tutarsız veri flag'lenir.
 
-Site: `public/index.html` (statik, parola korumalı). Excel: `public/data/OSG15_Basit.xlsx`.
+Site (parola korumalı) dört sekme: **Veri**, **Onaylar**, **Karar hafızası**, **Agent**. "Excel indir" sitedeki güncel hâli
+(agent katmanı ve onaylar uygulanmış) formüllü Excel olarak indirir. Python'un ürettiği toplu Excel: `public/data/OSG15_Basit.xlsx`.
+
+## Agent ve karar hafızası
+
+- **Agent** (`lib/agent.mjs`) hafta içi 09:12'de (ve Agent sekmesindeki düğmeyle) KAP'ı tarar. Evrendeki bir GYO'nun yeni finansal raporunu
+  bulunca XBRL'den bilanço, hasılat, FAVÖK (cari + önceki yıl) okur, 12/6/3 ay köprülerini kurar. Konsolide rapor esas; aynı dönemin
+  konsolide olmayan raporu atlanır. Günde bir kez İş Yatırım'dan PD ve temettüyü tazeler.
+- **Kira**: karar hafızasında kalıcı kural (hasılatın tamamı kira / kira yok) onaylıysa agent yeni dönemde kendisi uygular. Dönemlik tutarda
+  önceki dönem kira/hasılat oranıyla öneri üretir; dönem kirası ve önceki yıl aynı dönem kirası (karşılaştırmalı sütun) **Onaylar**'da girilir.
+- **Kontrol kararları**: kira > hasılat, negatif pencere gibi kritik durumlarda açılır. Mevcut değeri kabul et / öneriyi uygula
+  (pencere hasılatı × kümülatif oran) / değer gir. Onaylanan düzeltme hesaba uygulanır.
+- **TÜFE seviyesi**: yeni dönem sonu veri setinde yoksa agent, raporlardaki yeniden düzenlenmiş önceki yıl sonu toplam varlıklarından
+  medyan seviye önerir; onaylanana kadar flag'li kullanılır.
+- Hafıza Netlify Blobs'ta (`osg15basit`). Başlangıç hâli `public/data/hafiza-baslangic.json` (python üretir); depodaki değişiklikler üstüne yazılır.
+- Agent'ın yeni rapor katmanı, python veri seti aynı ya da daha yeni raporla yeniden üretilince kendiliğinden devreden çıkar.
+- Hesap motoru `public/lib/motor.mjs` (tarayıcı ve agent ortak). `node test/karsilastir.mjs` motoru python sonuçlarıyla karşılaştırır.
+
+Yerel deneme: `npm install && npm run yerel` → http://localhost:8888 (durum `.yerel-depo/` altında).
 
 ## Güncelleme
 
@@ -45,4 +63,4 @@ referans olarak son raporun kümülatif kira/hasılat oranı yazılır.
 
 ## Netlify
 
-Publish directory `public`, build komutu yok. Ortam değişkeni `SITE_PASSWORD` tanımlanmalı (kullanıcı adı serbest).
+Publish directory `public`, build komutu yok (Netlify `package.json`'daki `@netlify/blobs`'u kendisi kurar), functions `netlify/functions`. Ortam değişkeni `SITE_PASSWORD` tanımlanmalı (kullanıcı adı serbest).

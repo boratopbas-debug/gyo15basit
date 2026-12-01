@@ -61,6 +61,84 @@ def temettu(k):
     return yil, ltm
 
 
+def raporlar(r):
+    """Agent'ın yeni raporlarda pencere köprüsü kurabilmesi için şirketin kümülatif rapor serisi:
+    son yıllık rapor + aynı mali yılın ara raporları + son rapor (önceki yıl aynı dönem tutarlarıyla).
+    Tutarlar her raporun kendi dönem sonu alım gücünde; dönemler arası taşıma TÜFE seviyeleriyle (tufe)."""
+    out = []
+    fy = None
+    if r.get('yillik') and r['hasilat'].get('yillik') is not None:
+        fr = rapor(r['yillik']['idx'])
+        ta_fy, _ = kalem(fr, 'TA', 0) if fr else (None, None)
+        fy = {'idx': r['yillik']['idx'], 'ay': 12, 'donemSonu': str(r['yillik']['donemSonu']), 'hasilat': r['hasilat']['yillik'],
+              'kira': r['kira'].get('yillik'), 'favok': r['favok']['yillik'], 'ta': ta_fy, 'kiraKaynak': r['kira'].get('yillikKaynak')}
+        out.append(fy)
+    for w in ('6', '3'):
+        p = (r.get('pencere') or {}).get(w) or {}
+        a = p.get('ara')
+        if p.get('yontem') == 'kopru' and a and not any(x['idx'] == a['idx'] for x in out):
+            out.append({'idx': a['idx'], 'ay': a['ay'], 'donemSonu': str(a['donemSonu']), 'hasilat': p['hasilat']['ara'], 'kira': p['kira']['ara'],
+                        'favok': p['favok']['ara'], 'kiraKaynak': p['kira'].get('araKaynak')})
+    out.append({'idx': r['rapor']['idx'], 'ay': r['ay'], 'donemSonu': str(r['donemSonu']), 'hasilat': r['hasilat']['donem'], 'kira': r['kira']['donem'],
+                'favok': r['favok']['donem'], 'kiraKaynak': r['kira'].get('donemKaynak'),
+                'onceki': {'hasilat': r['hasilat'].get('onceki'), 'kira': r['kira'].get('onceki'), 'favok': r['favok'].get('onceki')},
+                'kiraOncekiKaynak': r['kira'].get('oncekiKaynak'),
+                'yontem12': {'kira': 'yilliklandir'} if r['kira'].get('ltmFormul') == 'yilliklandir' else {}})
+    out.sort(key=lambda x: x['donemSonu'])
+    return out, (fy['idx'] if fy else None)
+
+
+def donem_kodu(ay, donem_sonu):
+    return f"{ay}A{str(donem_sonu)[2:4]}"
+
+
+def hafiza_baslangic(rows):
+    """Karar hafızası: (1) her şirketin kira tespiti kararı (gyo15 onaylı hafızasından), (2) kritik flag'ler için kontrol kararları."""
+    eski = json.load(open(os.path.join(ROOT, 'data', 'hafiza.json')))
+    h = {}
+    bugun = dt.date.today().isoformat()
+    for r in rows:
+        if 'ta' not in r:
+            continue
+        k, son = r['k'], r['raporlar'][-1]
+        d = eski.get(k) or {}
+        o = d.get('oneri') or {'tip': 'tutar', 'not': r['kiraKaynak']['donem']}
+        tip = o.get('tip', 'tutar')
+        donem = donem_kodu(son['ay'], son['donemSonu'])
+        oneri = {'tip': tip, 'not': o.get('not') or r['kiraKaynak']['donem']}
+        if tip == 'tutar':
+            oneri['tutar'] = son['kira']     # veri setindeki dönem kirası (dipnot / elle kontrol)
+            oneri['oncekiTutar'] = (son.get('onceki') or {}).get('kira')
+            oneri['oncekiNot'] = son.get('kiraOncekiKaynak')
+        h[f'kira-{k}-{donem}'] = {
+            'id': f'kira-{k}-{donem}', 'tur': 'kira', 'k': k, 'konu': 'Kira geliri tespiti', 'donem': donem, 'donemSonu': son['donemSonu'], 'raporIdx': son['idx'],
+            'oneri': oneri, 'kalicilik': 'kalici' if tip in ('tamami', 'sifir') else 'donem',
+            'durum': d.get('durum', 'bekliyor'), 'onaylayan': d.get('onaylayan'), 'tarih': d.get('tarih'),
+            'olusturan': 'İlk tarama (11.11.2026)', 'olusma': d.get('tarih') or bugun, 'notlar': d.get('notlar') or [], 'gecmis': [],
+            'kaynak': {'rapor': r['rapor'], 'faaliyet': r.get('faaliyet')},
+        }
+        for x in r['flags']:
+            if x['seviye'] != 'kritik' or x['tur'] not in ('oran', 'eksik'):
+                continue
+            alan = x['alan']
+            m = alan[:-2] if alan.endswith('12') else alan[:-1]
+            w = alan[len(m):]
+            deger = oneri_deger = None
+            if m in ('kira', 'hasilat') and w in ('12', '6', '3'):
+                deger = r['akim'][w][m]['deger']
+                if m == 'kira' and r['kiraRefOran'] is not None and r['akim'][w]['hasilat']['deger'] is not None:
+                    oneri_deger = r['akim'][w]['hasilat']['deger'] * min(1.0, r['kiraRefOran'])
+            kid = f'kontrol-{k}-{alan}-{donem}'
+            h[kid] = {
+                'id': kid, 'tur': 'kontrol', 'k': k, 'konu': f'Veri kontrolü: {alan}', 'donem': donem, 'raporIdx': son['idx'], 'alan': alan,
+                'gerekce': x['metin'], 'oneri': {'mevcut': deger, 'deger': oneri_deger,
+                                                  'not': 'Öneri: pencere hasılatı × son raporun kümülatif kira/hasılat oranı' if oneri_deger is not None else 'Raporlardan değer girilmeli'},
+                'kalicilik': 'donem', 'durum': 'bekliyor', 'onaylayan': None, 'tarih': None, 'olusturan': 'Veri seti (basit.py)', 'olusma': bugun,
+                'notlar': [], 'gecmis': [], 'kaynak': {'rapor': r['rapor'], 'faaliyet': r.get('faaliyet')},
+            }
+    return h
+
+
 def sirket(k):
     r = V.sirket(k)
     f = []
@@ -134,7 +212,7 @@ def sirket(k):
         'fiyatTarihi': pz['tarih'], 'fiyat': pz['fiyat'], 'pd': pz['pd'],
         'dd': bs['EQ'], 'ozkaynak': bs['EQT'], 'ta': bs['TA'], 'ca': bs['CA'], 'tl': bs['TL'], 'cl': bs['CL'], 'nd': nd,
         'ndDetay': {x: bs[x] for x in ('STB', 'CPLTB', 'LTB', 'OFL_C', 'OFL_N', 'CASH', 'CFI')},
-        'temettuYil': tem_yil, 'temettuLtm': tem_ltm, 'temettuOdemeler': yil,
+        'temettuYil': tem_yil, 'temettuLtm': tem_ltm, 'temettuOdemeler': yil, 'temettuListe': pz['temettu'],
         'akim': ak, 'kiraRefOran': ref,
         'kiraKaynak': {'donem': r['kira'].get('donemKaynak'), 'yillik': r['kira'].get('yillikKaynak'), 'onceki': r['kira'].get('oncekiKaynak'),
                        '6': ((r.get('pencere') or {}).get('6') or {}).get('kira', {}).get('araKaynak'),
@@ -143,6 +221,7 @@ def sirket(k):
         'faaliyetTeyit': r['kira'].get('faaliyetTeyit'),
         'formul12': r.get('formul'),
     })
+    o['raporlar'], o['fy'] = raporlar(r)
     if r['kira'].get('tespit') not in ('Doğrudan',) and not any(x['tur'] == 'cikarim' for x in f):
         fl(f, 'uyari', 'cikarim', 'kira', f'Kira dönem tutarı dipnotta açık satır değil ({r["kira"].get("tespit")}): {r["kira"].get("donemKaynak")}')
     if not r['kira'].get('faaliyetTeyit') and r['kira'].get('donem'):
@@ -153,8 +232,9 @@ def sirket(k):
 def main():
     rows = [sirket(k) for k in B.UNVAN]
     out = {'olusturma': dt.datetime.now().isoformat(timespec='minutes'), 'fiyatTarihi': max(r.get('fiyatTarihi') or '' for r in rows),
-           'satirlar': rows}
+           'tufe': {str(d): v for d, v in sorted(B.TUFE_L.items())}, 'satirlar': rows}
     json.dump(out, open(os.path.join(ROOT, 'public', 'data', 'basit.json'), 'w'), ensure_ascii=False, default=str, separators=(',', ':'))
+    json.dump(hafiza_baslangic(rows), open(os.path.join(ROOT, 'public', 'data', 'hafiza-baslangic.json'), 'w'), ensure_ascii=False, default=str, indent=1)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import excel
     excel.yaz(out, os.path.join(ROOT, 'public', 'data', 'OSG15_Basit.xlsx'))

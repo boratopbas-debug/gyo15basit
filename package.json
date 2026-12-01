@@ -1,0 +1,11 @@
+{
+  "name": "osg15-basit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "yerel": "node scripts/yerel.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
