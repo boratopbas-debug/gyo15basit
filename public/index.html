@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSG15 — GYO veri seti</title>
+<style>
+  :root { --ink:#1b2430; --mut:#6b7684; --line:#e3e7ec; --nav:#1f3a5f; --krit:#fde2e4; --krit-ink:#a4161a; --uy:#fff3c4; --uy-ink:#7a5b00; --bg:#f7f8fa; }
+  * { box-sizing:border-box }
+  body { margin:0; font:13px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg) }
+  header { background:var(--nav); color:#fff; padding:14px 24px; display:flex; align-items:center; gap:24px; flex-wrap:wrap }
+  header h1 { font-size:16px; margin:0; font-weight:600 }
+  header .meta { color:#c9d4e3; font-size:12px }
+  header .sag { margin-left:auto; display:flex; gap:8px }
+  a.btn, button.btn { background:#fff; color:var(--nav); border:0; border-radius:6px; padding:7px 12px; font-weight:600; text-decoration:none; cursor:pointer; font-size:12px }
+  .bar { display:flex; gap:12px; align-items:center; padding:12px 24px; flex-wrap:wrap }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; background:#fff }
+  .seg button { border:0; background:#fff; padding:6px 14px; cursor:pointer; font-size:12px; color:var(--mut) }
+  .seg button.on { background:var(--nav); color:#fff }
+  input[type=search] { border:1px solid var(--line); border-radius:7px; padding:6px 10px; width:200px; font-size:12px }
+  label.chk { color:var(--mut); font-size:12px; display:flex; gap:5px; align-items:center }
+  .ozet { margin-left:auto; color:var(--mut); font-size:12px }
+  .wrap { padding:0 24px 40px; overflow:auto }
+  table { border-collapse:collapse; background:#fff; width:100%; border:1px solid var(--line) }
+  th { position:sticky; top:0; background:#f0f3f7; text-align:right; font-weight:600; color:#3a4656; padding:8px 8px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; font-size:12px }
+  th.l, td.l { text-align:left }
+  th .g { display:block; font-weight:400; color:var(--mut); font-size:10.5px }
+  td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums }
+  tr.sat:hover td:not(.krit):not(.uy) { background:#f8fafc } tr.sat { cursor:pointer }
+  td.krit { background:var(--krit) } td.uy { background:var(--uy) }
+  .rozet { display:inline-block; min-width:20px; padding:1px 6px; border-radius:10px; font-size:11px; font-weight:600; text-align:center }
+  .rozet.k { background:var(--krit); color:var(--krit-ink) } .rozet.u { background:var(--uy); color:var(--uy-ink) }
+  tr.detay td { background:#fbfcfd; text-align:left; white-space:normal; padding:12px 16px }
+  .fl { margin:3px 0; padding-left:10px; border-left:3px solid var(--line) }
+  .fl.kritik { border-color:var(--krit-ink) } .fl.uyari { border-color:#d4a106 } .fl.bilgi { color:var(--mut) }
+  .kopru { display:grid; grid-template-columns:repeat(3, minmax(220px,1fr)); gap:12px; margin-top:10px }
+  .kopru div { background:#fff; border:1px solid var(--line); border-radius:6px; padding:8px 10px; font-size:12px }
+  .kopru b { display:block; margin-bottom:3px }
+  .mut { color:var(--mut) }
+  a { color:#0b5cad }
+</style>
+</head>
+<body>
+<header>
+  <h1>OSG15 — GYO veri seti</h1>
+  <span class="meta" id="meta"></span>
+  <div class="sag"><a class="btn" href="data/OSG15_Basit.xlsx" download>Excel indir</a></div>
+</header>
+<div class="bar">
+  <div class="seg" id="pencere"><button data-w="12" class="on">Son 12 ay</button><button data-w="6">Son 6 ay</button><button data-w="3">Son 3 ay</button></div>
+  <input type="search" id="ara" placeholder="Kod ya da şirket ara">
+  <label class="chk"><input type="checkbox" id="sadeceFlag"> Yalnızca flag'li</label>
+  <span class="ozet" id="ozet"></span>
+</div>
+<div class="wrap"><table id="t"></table></div>
+<script>
+const W = { w: '12', ara: '', flag: false, sira: 'k', yon: 1, acik: null };
+let D;
+const mn = v => v == null ? '<span class="mut">—</span>' : (v / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+const yz = (v, d = 1) => v == null || !isFinite(v) ? '<span class="mut">—</span>' : (v * 100).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+const kat = v => v == null || !isFinite(v) ? '<span class="mut">—</span>' : v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'x';
+const bol = (a, b) => (a == null || !b) ? null : a / b;
+
+function kolonlar() {
+  const w = W.w, y = w === '12' ? 1 : 12 / +w;
+  const ak = (r, k) => r.akim?.[w]?.[k]?.deger;
+  return [
+    ['k', 'Kod', '', r => `<b>${r.k}</b>`, r => r.k, 'l', ['genel']],
+    ['u', 'Şirket', '', r => r.u, r => r.u, 'l'],
+    ['donemSonu', 'Dönem', 'son rapor', r => `${r.donemSonu ?? ''} <span class="mut">(${r.ay ?? ''} ay)</span>`, r => r.donemSonu],
+    ['pd', 'Piyasa değeri', 'mn TL', r => mn(r.pd), r => r.pd, '', ['pd']],
+    ['dd', 'Defter değeri', 'mn TL', r => mn(r.dd), r => r.dd, '', ['dd']],
+    ['ta', 'Varlıklar', 'mn TL', r => mn(r.ta), r => r.ta, '', ['ta']],
+    ['tl', 'Yükümlülükler', 'mn TL', r => mn(r.tl), r => r.tl, '', ['tl']],
+    ['has', 'Hasılat', `son ${w} ay, mn TL`, r => mn(ak(r, 'hasilat')), r => ak(r, 'hasilat'), '', ['hasilat', 'hasilat' + w]],
+    ['kira', 'Kira geliri', `son ${w} ay, mn TL`, r => mn(ak(r, 'kira')), r => ak(r, 'kira'), '', ['kira', 'kira' + w]],
+    ['fav', 'FAVÖK', `son ${w} ay, mn TL`, r => mn(ak(r, 'favok')), r => ak(r, 'favok'), '', ['favok', 'favok' + w]],
+    ['kg', 'Kira / Hasılat', `son ${w} ay`, r => yz(bol(ak(r, 'kira'), ak(r, 'hasilat'))), r => bol(ak(r, 'kira'), ak(r, 'hasilat')), '', ['kira' + w]],
+    ['kv', 'Kira / Varlık', w === '12' ? '12 ay' : 'yıllık', r => yz(bol(ak(r, 'kira') * y, r.ta), 2), r => bol(ak(r, 'kira') * y, r.ta)],
+    ['pddd', 'PD / DD', '', r => kat(bol(r.pd, r.dd)), r => bol(r.pd, r.dd)],
+    ['fdf', 'FD / FAVÖK', w === '12' ? '12 ay' : 'yıllık', r => kat(bol(r.pd + r.nd, ak(r, 'favok') * y)), r => bol(r.pd + r.nd, ak(r, 'favok') * y)],
+    ['dy', 'Temettü verimi', 'takvim yılı', r => yz(bol(r.temettuYil, r.pd), 2), r => bol(r.temettuYil, r.pd), '', ['temettu']],
+    ['cr', 'Cari oran', '', r => kat(bol(r.ca, r.cl)), r => bol(r.ca, r.cl), '', ['ca', 'cl']],
+    ['lev', 'Yük. / Varlık', '', r => yz(bol(r.tl, r.ta)), r => bol(r.tl, r.ta)],
+    ['fl', 'Flag', '', r => rozet(r), r => -(nf(r, 'kritik') * 100 + nf(r, 'uyari'))],
+  ];
+}
+const nf = (r, s) => r.flags.filter(f => f.seviye === s).length;
+const rozet = r => [nf(r, 'kritik') ? `<span class="rozet k">${nf(r, 'kritik')}</span>` : '', nf(r, 'uyari') ? `<span class="rozet u">${nf(r, 'uyari')}</span>` : ''].join(' ');
+
+function hucreSinif(r, alanlar) {
+  if (!alanlar) return '';
+  const f = r.flags.filter(x => x.seviye !== 'bilgi' && alanlar.includes(x.alan) && (!/^(kira|hasilat|favok)(12|6|3)$/.test(x.alan) || x.alan.endsWith(W.w)));
+  return f.some(x => x.seviye === 'kritik') ? 'krit' : f.length ? 'uy' : '';
+}
+
+function detay(r) {
+  const k = ['hasilat', 'kira', 'favok'].map(key => {
+    const a = r.akim?.[W.w]?.[key] || {};
+    const ad = { hasilat: 'Hasılat', kira: 'Kira geliri', favok: 'FAVÖK' }[key];
+    let f = a.yontem;
+    if (a.yontem === 'kopru') f = W.w === '12'
+      ? `${mn(a.cari)} + ${mn(a.cikan)} × ${a.kf?.toFixed(4)} − ${mn(a.onceki)}`
+      : `${mn(a.cari)} − ${mn(a.cikan)} × ${a.kf?.toFixed(4)}`;
+    return `<div><b>${ad} — son ${W.w} ay: ${mn(a.deger)} mn TL</b><span class="mut">${f}</span>${key === 'kira' ? `<br><span class="mut">${(W.w === '12' ? r.kiraKaynak?.donem : r.kiraKaynak?.[W.w]) || ''}</span>` : ''}</div>`;
+  }).join('');
+  const fl = r.flags.map(f => `<div class="fl ${f.seviye}"><b>${f.seviye}</b> · ${f.metin}</div>`).join('') || '<span class="mut">Flag yok</span>';
+  return `<div>${fl}</div><div class="kopru">${k}</div>
+    <div style="margin-top:8px" class="mut">Kaynak: <a href="${r.rapor}" target="_blank">son finansal rapor</a>${r.faaliyet ? ` · <a href="${r.faaliyet}" target="_blank">faaliyet raporu</a>` : ''}${r.yillikRapor ? ` · <a href="${r.yillikRapor}" target="_blank">yıllık rapor</a>` : ''} · fiyat ${r.fiyatTarihi}</div>`;
+}
+
+function ciz() {
+  const K = kolonlar();
+  const sk = K.find(c => c[0] === W.sira) || K[0];
+  let rows = D.satirlar.filter(r => r.ta != null || r.flags.length);
+  if (W.ara) rows = rows.filter(r => (r.k + ' ' + r.u).toLocaleLowerCase('tr').includes(W.ara));
+  if (W.flag) rows = rows.filter(r => nf(r, 'kritik') + nf(r, 'uyari'));
+  rows.sort((a, b) => { const x = sk[4](a), y = sk[4](b); return (x == null) - (y == null) || (x < y ? -1 : x > y ? 1 : 0) * W.yon; });
+  const th = K.map(c => `<th class="${c[5] || ''}" data-s="${c[0]}">${c[1]}<span class="g">${c[2] || '&nbsp;'}</span></th>`).join('');
+  const tb = rows.map(r => `<tr class="sat" data-k="${r.k}">${K.map(c => `<td class="${c[5] || ''} ${hucreSinif(r, c[6])}">${c[3](r)}</td>`).join('')}</tr>`
+    + (W.acik === r.k ? `<tr class="detay"><td colspan="${K.length}">${detay(r)}</td></tr>` : '')).join('');
+  document.getElementById('t').innerHTML = `<thead><tr>${th}</tr></thead><tbody>${tb}</tbody>`;
+  const top = s => D.satirlar.reduce((t, r) => t + nf(r, s), 0);
+  document.getElementById('ozet').textContent = `${rows.length} şirket · ${top('kritik')} kritik, ${top('uyari')} uyarı flag`;
+}
+
+document.getElementById('pencere').onclick = e => { const w = e.target.dataset.w; if (!w) return; W.w = w; [...e.currentTarget.children].forEach(b => b.classList.toggle('on', b.dataset.w === w)); ciz(); };
+document.getElementById('ara').oninput = e => { W.ara = e.target.value.trim().toLocaleLowerCase('tr'); ciz(); };
+document.getElementById('sadeceFlag').onchange = e => { W.flag = e.target.checked; ciz(); };
+document.getElementById('t').onclick = e => {
+  const th = e.target.closest('th'); if (th) { W.yon = W.sira === th.dataset.s ? -W.yon : 1; W.sira = th.dataset.s; return ciz(); }
+  const tr = e.target.closest('tr.sat'); if (tr && !e.target.closest('a')) { W.acik = W.acik === tr.dataset.k ? null : tr.dataset.k; ciz(); }
+};
+fetch('data/basit.json').then(r => r.json()).then(d => {
+  D = d;
+  document.getElementById('meta').textContent = `KAP finansal + faaliyet raporları · PD ve temettü: İş Yatırım ${d.fiyatTarihi} · güncelleme ${d.olusturma.replace('T', ' ')}`;
+  ciz();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2041 @@
+{
+ "olusturma": "2026-12-01T16:25",
+ "kaynak": "İş Yatırım: HisseTekil (kapanış, PD = sermaye × kapanış) ve Sermaye Artırımları/Temettü tablosu",
+ "sirketler": {
+  "ADGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 47.0,
+   "pd": 25655158444.53,
+   "sermaye": 545854434.99,
+   "temettu": []
+  },
+  "AAGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 6.99,
+   "pd": 4899989839.55383,
+   "sermaye": 701000000.0,
+   "temettu": [
+    {
+     "tarih": "2026-06-17",
+     "tutar": 300000000.0,
+     "oran": 42.796,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "AHSGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 7.73,
+   "pd": 5577195013.76152,
+   "sermaye": 721500000.0,
+   "temettu": [
+    {
+     "tarih": "2026-06-24",
+     "tutar": 55000000.0,
+     "oran": 7.623,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "AKFGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 2.0,
+   "pd": 7800000000.0,
+   "sermaye": 3900000000.0,
+   "temettu": [
+    {
+     "tarih": "2026-09-15",
+     "tutar": 53338034.0,
+     "oran": 1.36764,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "AKSGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 8.28,
+   "pd": 19996199355.12543,
+   "sermaye": 2415000000.0,
+   "temettu": [
+    {
+     "tarih": "2013-05-28",
+     "tutar": 18000000.67,
+     "oran": 14.04047,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-04-07",
+     "tutar": 22692460.0,
+     "oran": 11.34623,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-04-18",
+     "tutar": 30000000.0,
+     "oran": 15.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-04-24",
+     "tutar": 89999945.3,
+     "oran": 20.92575,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-06-20",
+     "tutar": 85935663.34,
+     "oran": 20.92575,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-05-23",
+     "tutar": 67499991.23,
+     "oran": 15.69432,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-07-17",
+     "tutar": 67499991.23,
+     "oran": 15.69432,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-05-28",
+     "tutar": 53999967.0,
+     "oran": 12.55545,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-07-17",
+     "tutar": 53999967.0,
+     "oran": 12.55545,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-05-08",
+     "tutar": 60000000.0,
+     "oran": 7.45341,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-05-05",
+     "tutar": 300000000.0,
+     "oran": 12.42236,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-04-20",
+     "tutar": 1100000000.0,
+     "oran": 45.54865,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "AKMGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 179.0,
+   "pd": 6670256000.0,
+   "sermaye": 37264000.0,
+   "temettu": [
+    {
+     "tarih": "2006-05-10",
+     "tutar": 38862334.0,
+     "oran": 283.67,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2006-06-12",
+     "tutar": 20002000.0,
+     "oran": 146.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2006-11-20",
+     "tutar": 21920000.0,
+     "oran": 160.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2007-05-28",
+     "tutar": 47950000.0,
+     "oran": 350.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2007-08-20",
+     "tutar": 4074380.0,
+     "oran": 29.74,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2007-10-08",
+     "tutar": 11097000.0,
+     "oran": 81.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2008-05-28",
+     "tutar": 43840000.0,
+     "oran": 320.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2009-05-27",
+     "tutar": 40826000.0,
+     "oran": 298.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2010-05-26",
+     "tutar": 30414000.0,
+     "oran": 222.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2012-05-30",
+     "tutar": 37264000.0,
+     "oran": 97.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2013-03-29",
+     "tutar": 45368920.0,
+     "oran": 121.75,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2014-05-27",
+     "tutar": 48443200.0,
+     "oran": 130.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-05-27",
+     "tutar": 52914880.0,
+     "oran": 142.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-09-15",
+     "tutar": 6707520.0,
+     "oran": 18.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-05-25",
+     "tutar": 66702560.0,
+     "oran": 179.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-08-24",
+     "tutar": 10061280.0,
+     "oran": 27.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-05-29",
+     "tutar": 33537600.0,
+     "oran": 90.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-12-28",
+     "tutar": 37264000.0,
+     "oran": 100.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-05-28",
+     "tutar": 25339520.0,
+     "oran": 68.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-10-19",
+     "tutar": 37264000.0,
+     "oran": 100.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-04-24",
+     "tutar": 40245120.0,
+     "oran": 108.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-09-24",
+     "tutar": 31674400.0,
+     "oran": 85.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-10-23",
+     "tutar": 18632000.0,
+     "oran": 50.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2020-04-15",
+     "tutar": 48443200.0,
+     "oran": 130.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-01-06",
+     "tutar": 17514080.0,
+     "oran": 47.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-04-26",
+     "tutar": 51796960.0,
+     "oran": 139.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-08-24",
+     "tutar": 14905600.0,
+     "oran": 40.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-11-17",
+     "tutar": 15278240.0,
+     "oran": 41.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-04-04",
+     "tutar": 84961920.0,
+     "oran": 228.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-08-10",
+     "tutar": 24221600.0,
+     "oran": 65.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-04-19",
+     "tutar": 171414400.0,
+     "oran": 416.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-04-17",
+     "tutar": 289541280.0,
+     "oran": 777.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-04-09",
+     "tutar": 471016960.0,
+     "oran": 1264.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-08-18",
+     "tutar": 89433600.0,
+     "oran": 240.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-04-15",
+     "tutar": 460583040.0,
+     "oran": 1236.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-08-11",
+     "tutar": 137876800.0,
+     "oran": 370.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "ALGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 2.51,
+   "pd": 5091785980.65376,
+   "sermaye": 2028600000.0,
+   "temettu": [
+    {
+     "tarih": "2000-05-29",
+     "tutar": 375000.0,
+     "oran": 15.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2002-05-30",
+     "tutar": 713000.0,
+     "oran": 20.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2003-05-30",
+     "tutar": 713000.0,
+     "oran": 20.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2007-05-31",
+     "tutar": 988218.0,
+     "oran": 18.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2008-05-30",
+     "tutar": 768614.0,
+     "oran": 14.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2011-05-31",
+     "tutar": 1344470.0,
+     "oran": 12.6232,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2012-05-31",
+     "tutar": 3089547.0,
+     "oran": 29.0077,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2013-05-31",
+     "tutar": 2304539.99,
+     "oran": 21.63726,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2014-05-30",
+     "tutar": 4260317.6,
+     "oran": 40.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-05-29",
+     "tutar": 5005873.18,
+     "oran": 47.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-05-31",
+     "tutar": 6710000.22,
+     "oran": 63.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-05-31",
+     "tutar": 10650794.0,
+     "oran": 100.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-05-30",
+     "tutar": 15337143.36,
+     "oran": 144.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-05-27",
+     "tutar": 27053016.76,
+     "oran": 254.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2020-07-21",
+     "tutar": 40572000.0,
+     "oran": 63.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-05-24",
+     "tutar": 50232000.0,
+     "oran": 78.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-04-25",
+     "tutar": 106260000.0,
+     "oran": 165.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-04-25",
+     "tutar": 112700000.0,
+     "oran": 175.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-06-03",
+     "tutar": 7245000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-05-12",
+     "tutar": 101430000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "ASGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 8.83,
+   "pd": 5818969949.72229,
+   "sermaye": 659000000.0,
+   "temettu": [
+    {
+     "tarih": "2024-07-03",
+     "tutar": 131800000.0,
+     "oran": 20.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-04-01",
+     "tutar": 110922005.0,
+     "oran": 16.83186,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "ATAGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 6.55,
+   "pd": 311125009.05991,
+   "sermaye": 47500000.0,
+   "temettu": [
+    {
+     "tarih": "2002-04-24",
+     "tutar": 500000.0,
+     "oran": 100.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2014-05-12",
+     "tutar": 729816.125,
+     "oran": 3.07291,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "AGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 5.58,
+   "pd": 1469437179.90875,
+   "sermaye": 263340000.0,
+   "temettu": [
+    {
+     "tarih": "2002-05-31",
+     "tutar": 5814855.0,
+     "oran": 12.92,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2003-05-09",
+     "tutar": 3471649.651951,
+     "oran": 5.51,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2005-04-25",
+     "tutar": 1434596.0,
+     "oran": 2.28,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2006-05-25",
+     "tutar": 1563870.0,
+     "oran": 2.48,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2007-04-30",
+     "tutar": 2079630.0,
+     "oran": 3.30105,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2009-05-22",
+     "tutar": 7000000.0,
+     "oran": 8.333333333,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2010-05-06",
+     "tutar": 2500000.0,
+     "oran": 2.976,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2011-05-12",
+     "tutar": 2520000.0,
+     "oran": 3.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2013-05-29",
+     "tutar": 1100400.0,
+     "oran": 1.31,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-10-30",
+     "tutar": 26334000.0,
+     "oran": 10.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "AVGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 15.61,
+   "pd": 1742075961.68518,
+   "sermaye": 111600000.0,
+   "temettu": [
+    {
+     "tarih": "1997-04-04",
+     "tutar": 104890.0,
+     "oran": 40.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "1998-04-02",
+     "tutar": 350856.0,
+     "oran": 133.8,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2000-02-21",
+     "tutar": 1417557.0,
+     "oran": 540.59,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2006-07-07",
+     "tutar": 169429.0,
+     "oran": 3.589573122,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "AVPGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 47.14,
+   "pd": 18855999755.85938,
+   "sermaye": 400000000.0,
+   "temettu": [
+    {
+     "tarih": "2024-04-17",
+     "tutar": 280000000.0,
+     "oran": 70.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-05-29",
+     "tutar": 280000000.0,
+     "oran": 70.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-07-22",
+     "tutar": 280000000.0,
+     "oran": 70.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-04-25",
+     "tutar": 600000000.0,
+     "oran": 150.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-07-09",
+     "tutar": 600000000.0,
+     "oran": 150.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-10-14",
+     "tutar": 775000000.0,
+     "oran": 193.75,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-05-20",
+     "tutar": 1000000000.0,
+     "oran": 250.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-05",
+     "tutar": 1000000000.0,
+     "oran": 250.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "BKRGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 3.69,
+   "pd": 2464920038.22327,
+   "sermaye": 668000000.0,
+   "temettu": []
+  },
+  "BASGZ": {
+   "tarih": "2026-11-30",
+   "fiyat": 32.7,
+   "pd": 22890000534.05762,
+   "sermaye": 700000000.0,
+   "temettu": [
+    {
+     "tarih": "2022-01-14",
+     "tutar": 175000000.0,
+     "oran": 25.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-04-04",
+     "tutar": 553000000.0,
+     "oran": 79.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-07-06",
+     "tutar": 140000000.0,
+     "oran": 20.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-05-04",
+     "tutar": 812000000.0,
+     "oran": 116.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-10-11",
+     "tutar": 315000000.0,
+     "oran": 45.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-06-12",
+     "tutar": 1540000000.0,
+     "oran": 220.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-10-16",
+     "tutar": 560000000.0,
+     "oran": 80.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-07-18",
+     "tutar": 1400000000.0,
+     "oran": 200.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-18",
+     "tutar": 1400000000.0,
+     "oran": 200.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "BEGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 2.55,
+   "pd": 2078249961.13777,
+   "sermaye": 815000000.0,
+   "temettu": [
+    {
+     "tarih": "2025-10-13",
+     "tutar": 17500000.0,
+     "oran": 2.14723,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-12-15",
+     "tutar": 17500000.0,
+     "oran": 2.14723,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-02-16",
+     "tutar": 17500000.0,
+     "oran": 2.14723,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-04-15",
+     "tutar": 17500000.0,
+     "oran": 2.14723,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-08-20",
+     "tutar": 25000000.0,
+     "oran": 3.06749,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-10-20",
+     "tutar": 10000000.0,
+     "oran": 1.22699,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-12-21",
+     "tutar": 15000000.0,
+     "oran": 1.84049,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2027-02-22",
+     "tutar": 25000000.0,
+     "oran": 3.06749,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2027-04-20",
+     "tutar": 25000000.0,
+     "oran": 3.06749,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "DZGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 6.85,
+   "pd": 2739999961.85303,
+   "sermaye": 400000000.0,
+   "temettu": [
+    {
+     "tarih": "1997-05-26",
+     "tutar": 30000.0,
+     "oran": 30.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2008-03-24",
+     "tutar": 4041332.34,
+     "oran": 26.96918478,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2009-04-06",
+     "tutar": 14985000.0,
+     "oran": 100.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2010-04-07",
+     "tutar": 4795200.0,
+     "oran": 32.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2013-05-31",
+     "tutar": 1015983.0,
+     "oran": 6.78,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "DGGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 21.22,
+   "pd": 7045204969.72835,
+   "sermaye": 332007785.0,
+   "temettu": [
+    {
+     "tarih": "2000-03-30",
+     "tutar": 250000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "EGEGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 19.2,
+   "pd": 3840000152.58789,
+   "sermaye": 200000000.0,
+   "temettu": [
+    {
+     "tarih": "2026-06-26",
+     "tutar": 60000000.0,
+     "oran": 30.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "EKGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 16.09,
+   "pd": 61142000579.83398,
+   "sermaye": 3800000000.0,
+   "temettu": [
+    {
+     "tarih": "2011-03-31",
+     "tutar": 175493721.78,
+     "oran": 7.0197,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2012-04-30",
+     "tutar": 118573102.46,
+     "oran": 4.7429,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2013-05-09",
+     "tutar": 200000000.0,
+     "oran": 8.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2014-05-26",
+     "tutar": 467780000.0,
+     "oran": 12.31,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-05-26",
+     "tutar": 366738000.0,
+     "oran": 9.651,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-05-24",
+     "tutar": 367688000.0,
+     "oran": 9.676,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-05-31",
+     "tutar": 666976000.0,
+     "oran": 17.552,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-05-31",
+     "tutar": 122930000.0,
+     "oran": 3.235,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2020-07-23",
+     "tutar": 76646000.0,
+     "oran": 2.017,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-05-05",
+     "tutar": 82460000.0,
+     "oran": 2.17,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-04-25",
+     "tutar": 390260000.0,
+     "oran": 10.27,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-04-12",
+     "tutar": 908200000.0,
+     "oran": 23.9,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-06-16",
+     "tutar": 1520000000.0,
+     "oran": 40.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-24",
+     "tutar": 2280000000.0,
+     "oran": 60.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "EYGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 1.71,
+   "pd": 1197000026.70288,
+   "sermaye": 700000000.0,
+   "temettu": [
+    {
+     "tarih": "2024-09-30",
+     "tutar": 11870680.0,
+     "oran": 5.93984,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-10-31",
+     "tutar": 11870680.0,
+     "oran": 5.93984,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-12-25",
+     "tutar": 20000000.0,
+     "oran": 2.85714,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "FZLGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 7.35,
+   "pd": 9187499880.79071,
+   "sermaye": 1250000000.0,
+   "temettu": []
+  },
+  "HLGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 3.26,
+   "pd": 12518399963.37891,
+   "sermaye": 3840000000.0,
+   "temettu": [
+    {
+     "tarih": "2014-04-15",
+     "tutar": 3069097.935,
+     "oran": 0.4556,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-04-21",
+     "tutar": 5960066.0,
+     "oran": 0.854,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-04-11",
+     "tutar": 5423900.0,
+     "oran": 0.73,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-06-21",
+     "tutar": 2999946.0,
+     "oran": 0.37974,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-04-30",
+     "tutar": 3799962.0,
+     "oran": 0.46341,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-04-17",
+     "tutar": 4999995.0,
+     "oran": 0.58275,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2020-06-29",
+     "tutar": 4399926.4,
+     "oran": 0.47413,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-04-07",
+     "tutar": 4999962.0,
+     "oran": 0.51546,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-04-05",
+     "tutar": 4000000.0,
+     "oran": 0.26143,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-08-11",
+     "tutar": 7500000.0,
+     "oran": 0.4777,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-07-19",
+     "tutar": 53500000.0,
+     "oran": 1.70111,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-06-18",
+     "tutar": 16000000.0,
+     "oran": 0.43478,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-26",
+     "tutar": 2210000000.0,
+     "oran": 57.55208,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "IDGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 2.78,
+   "pd": 416999995.70847,
+   "sermaye": 150000000.0,
+   "temettu": []
+  },
+  "ISGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 16.86,
+   "pd": 16164525585.17456,
+   "sermaye": 958750000.0,
+   "temettu": [
+    {
+     "tarih": "2005-05-25",
+     "tutar": 17682887.0,
+     "oran": 5.36,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2006-05-25",
+     "tutar": 16002054.0,
+     "oran": 4.849606929,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2008-05-26",
+     "tutar": 22500000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2009-03-31",
+     "tutar": 22500000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2010-03-29",
+     "tutar": 22500000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2011-03-28",
+     "tutar": 22500000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2012-03-29",
+     "tutar": 30000000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2013-03-28",
+     "tutar": 30000000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2014-03-25",
+     "tutar": 31500000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-03-25",
+     "tutar": 47628000.0,
+     "oran": 7.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-03-28",
+     "tutar": 52220000.0,
+     "oran": 7.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-03-28",
+     "tutar": 63750000.0,
+     "oran": 7.5,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-03-27",
+     "tutar": 68531250.0,
+     "oran": 7.5,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-03-31",
+     "tutar": 80000000.0,
+     "oran": 8.34419,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "KZBGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 1.06,
+   "pd": 4239999771.11816,
+   "sermaye": 4000000000.0,
+   "temettu": []
+  },
+  "KLGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 3.3,
+   "pd": 4603499933.48122,
+   "sermaye": 1395000000.0,
+   "temettu": []
+  },
+  "KGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 6.95,
+   "pd": 6949999809.26514,
+   "sermaye": 1000000000.0,
+   "temettu": []
+  },
+  "KRGYO": {
+   "tarih": "2026-11-23",
+   "fiyat": 3.24,
+   "pd": 3207600009.44138,
+   "sermaye": 990000000.0,
+   "temettu": [
+    {
+     "tarih": "2026-05-15",
+     "tutar": 38000000.0,
+     "oran": 3.83838,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "KZGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 14.41,
+   "pd": 2881999969.48242,
+   "sermaye": 200000000.0,
+   "temettu": []
+  },
+  "LXGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 4.85,
+   "pd": 1600499968.52875,
+   "sermaye": 330000000.0,
+   "temettu": []
+  },
+  "MRGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 0.99,
+   "pd": 2376154462.88967,
+   "sermaye": 2400156000.0,
+   "temettu": [
+    {
+     "tarih": "2011-08-26",
+     "tutar": 5500000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2012-08-29",
+     "tutar": 514396.92,
+     "oran": 0.47,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "MHRGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 1.94,
+   "pd": 3609855106.47297,
+   "sermaye": 1860750000.0,
+   "temettu": [
+    {
+     "tarih": "2025-07-01",
+     "tutar": 41350000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-24",
+     "tutar": 84473015.0,
+     "oran": 6.80959,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "MSGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 4.2,
+   "pd": 1973026006.79684,
+   "sermaye": 469768118.19,
+   "temettu": [
+    {
+     "tarih": "2018-12-03",
+     "tutar": 7800000.0,
+     "oran": 10.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2020-10-16",
+     "tutar": 4378990.491,
+     "oran": 3.26256,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-11-15",
+     "tutar": 4392949.0,
+     "oran": 3.27296,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-07-04",
+     "tutar": 14230055.0,
+     "oran": 10.60208,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-07-19",
+     "tutar": 64335412.02,
+     "oran": 47.933,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-10-22",
+     "tutar": 33285903.0,
+     "oran": 24.79961,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-01-22",
+     "tutar": 33285903.0,
+     "oran": 24.79961,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-03-18",
+     "tutar": 33285903.0,
+     "oran": 24.79961,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-10-22",
+     "tutar": 69192099.0,
+     "oran": 14.72899,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-04-28",
+     "tutar": 200000000.0,
+     "oran": 42.57419,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "NUGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 6.16,
+   "pd": 2065743628.82996,
+   "sermaye": 335348000.0,
+   "temettu": [
+    {
+     "tarih": "2009-05-20",
+     "tutar": 732608.38,
+     "oran": 7.3260838,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "OZKGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 10.92,
+   "pd": 15899520111.08398,
+   "sermaye": 1456000000.0,
+   "temettu": [
+    {
+     "tarih": "2013-05-31",
+     "tutar": 1912260.77,
+     "oran": 1.21800049,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-24",
+     "tutar": 289307200.0,
+     "oran": 19.87,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "OZGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 1.39,
+   "pd": 1389999985.69489,
+   "sermaye": 1000000000.0,
+   "temettu": [
+    {
+     "tarih": "1998-04-20",
+     "tutar": 60000.0,
+     "oran": 10.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "1999-03-11",
+     "tutar": 497520.0,
+     "oran": 40.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2000-03-10",
+     "tutar": 1080000.0,
+     "oran": 86.85,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2002-03-15",
+     "tutar": 883661.49306,
+     "oran": 29.46,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-05-12",
+     "tutar": 16750000.0,
+     "oran": 1.675,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "PAGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 104.0,
+   "pd": 9048000000.0,
+   "sermaye": 87000000.0,
+   "temettu": [
+    {
+     "tarih": "2014-03-25",
+     "tutar": 30119400.0,
+     "oran": 34.62,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-03-24",
+     "tutar": 38010300.0,
+     "oran": 43.69,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-03-22",
+     "tutar": 38958600.0,
+     "oran": 44.78,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-03-09",
+     "tutar": 38175600.0,
+     "oran": 43.88,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-03-27",
+     "tutar": 34321500.0,
+     "oran": 39.45,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-06-04",
+     "tutar": 8056200.0,
+     "oran": 9.26,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-03-19",
+     "tutar": 40020000.0,
+     "oran": 46.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-04-18",
+     "tutar": 4002000.0,
+     "oran": 4.6,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-05-29",
+     "tutar": 4002000.0,
+     "oran": 4.6,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-06-13",
+     "tutar": 1800900.0,
+     "oran": 2.07,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2020-03-24",
+     "tutar": 36540000.0,
+     "oran": 42.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2020-04-13",
+     "tutar": 2001000.0,
+     "oran": 2.3,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-01-06",
+     "tutar": 9570000.0,
+     "oran": 11.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-03-16",
+     "tutar": 8091000.0,
+     "oran": 9.3,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-07-01",
+     "tutar": 7830000.0,
+     "oran": 9.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-08-12",
+     "tutar": 5220000.0,
+     "oran": 6.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-09-13",
+     "tutar": 6960000.0,
+     "oran": 8.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-10-06",
+     "tutar": 2175000.0,
+     "oran": 2.5,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-04-08",
+     "tutar": 35670000.0,
+     "oran": 41.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-04-17",
+     "tutar": 30589200.0,
+     "oran": 35.16,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-09-21",
+     "tutar": 30589200.0,
+     "oran": 35.16,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-12-21",
+     "tutar": 30589200.0,
+     "oran": 35.16,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-07-10",
+     "tutar": 200100000.0,
+     "oran": 230.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-12-24",
+     "tutar": 49059300.0,
+     "oran": 56.39,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-04-30",
+     "tutar": 243600000.0,
+     "oran": 280.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-05-28",
+     "tutar": 69600000.0,
+     "oran": 80.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-06-25",
+     "tutar": 69600000.0,
+     "oran": 80.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-07-23",
+     "tutar": 57615341.0,
+     "oran": 66.22453,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-05-11",
+     "tutar": 500641500.0,
+     "oran": 575.45,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "PSGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 1.23,
+   "pd": 8488042281.10322,
+   "sermaye": 6900847276.0,
+   "temettu": [
+    {
+     "tarih": "2023-12-27",
+     "tutar": 50001537.55,
+     "oran": 3.04887,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-12-27",
+     "tutar": 100000000.0,
+     "oran": 2.08333,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-12-29",
+     "tutar": 60000000.0,
+     "oran": 1.12706,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-26",
+     "tutar": 70320324.0,
+     "oran": 1.01901,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "PEKGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 1.45,
+   "pd": 7250000238.41858,
+   "sermaye": 5000000000.0,
+   "temettu": []
+  },
+  "RYGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 41.14,
+   "pd": 82279998779.29688,
+   "sermaye": 2000000000.0,
+   "temettu": [
+    {
+     "tarih": "2011-05-31",
+     "tutar": 1138298.0,
+     "oran": 0.6696,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "SVGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 2.85,
+   "pd": 3086549896.71707,
+   "sermaye": 1083000000.0,
+   "temettu": [
+    {
+     "tarih": "2026-06-23",
+     "tutar": 8339100.0,
+     "oran": 0.77,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "SRVGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 1.63,
+   "pd": 5297499984.50279,
+   "sermaye": 3250000000.0,
+   "temettu": [
+    {
+     "tarih": "2014-07-17",
+     "tutar": 936000.0,
+     "oran": 1.8,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-06-23",
+     "tutar": 1497600.0,
+     "oran": 2.88,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-11-21",
+     "tutar": 2768012.0,
+     "oran": 5.3231,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-25",
+     "tutar": 250000000.0,
+     "oran": 7.6923,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-10-26",
+     "tutar": 250000000.0,
+     "oran": 7.6923,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-12-25",
+     "tutar": 250000000.0,
+     "oran": 7.6923,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2027-02-25",
+     "tutar": 250000000.0,
+     "oran": 7.6923,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "SNGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 2.27,
+   "pd": 9079999923.70605,
+   "sermaye": 4000000000.0,
+   "temettu": [
+    {
+     "tarih": "2009-04-24",
+     "tutar": 19176431.0,
+     "oran": 14.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2011-05-30",
+     "tutar": 30000000.0,
+     "oran": 6.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2012-05-29",
+     "tutar": 30000000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2013-05-29",
+     "tutar": 30000000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-08-27",
+     "tutar": 40000000.0,
+     "oran": 6.66666,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-10-31",
+     "tutar": 39992259.0,
+     "oran": 4.58,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "SURGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 14.52,
+   "pd": 2432100076.67542,
+   "sermaye": 167500000.0,
+   "temettu": []
+  },
+  "SEGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 2.46,
+   "pd": 2001346027.21467,
+   "sermaye": 813555283.0,
+   "temettu": []
+  },
+  "TRGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 81.15,
+   "pd": 81150001525.8789,
+   "sermaye": 1000000000.0,
+   "temettu": [
+    {
+     "tarih": "2011-05-31",
+     "tutar": 12653379.68,
+     "oran": 5.6488,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2012-05-31",
+     "tutar": 22400000.0,
+     "oran": 10.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2013-05-31",
+     "tutar": 50000000.0,
+     "oran": 10.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2014-06-06",
+     "tutar": 30000000.0,
+     "oran": 6.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-06-02",
+     "tutar": 50000000.0,
+     "oran": 10.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-06-02",
+     "tutar": 60000000.0,
+     "oran": 12.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-06-07",
+     "tutar": 50000428.3,
+     "oran": 10.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-06-29",
+     "tutar": 50000000.0,
+     "oran": 5.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-05-29",
+     "tutar": 200000000.0,
+     "oran": 20.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-07-22",
+     "tutar": 2350000000.0,
+     "oran": 235.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-06-04",
+     "tutar": 3500000000.0,
+     "oran": 350.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-05-21",
+     "tutar": 5000000000.0,
+     "oran": 500.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "TDGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 4.98,
+   "pd": 343620001.31607,
+   "sermaye": 69000000.0,
+   "temettu": []
+  },
+  "TSGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 4.13,
+   "pd": 2684500074.3866,
+   "sermaye": 650000000.0,
+   "temettu": []
+  },
+  "VKGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 1.45,
+   "pd": 6380000209.80835,
+   "sermaye": 4400000000.0,
+   "temettu": [
+    {
+     "tarih": "1997-05-30",
+     "tutar": 112500.0,
+     "oran": 30.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2014-05-30",
+     "tutar": 1049999.4,
+     "oran": 0.9887,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-24",
+     "tutar": 351999705.0,
+     "oran": 10.20289,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "VRGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 0.83,
+   "pd": 680599986.31477,
+   "sermaye": 820000000.0,
+   "temettu": []
+  },
+  "YGGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 175.7,
+   "pd": 42505343261.71875,
+   "sermaye": 241920000.0,
+   "temettu": [
+    {
+     "tarih": "2014-05-27",
+     "tutar": 57225272.83,
+     "oran": 106.44582,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2015-05-28",
+     "tutar": 67737600.0,
+     "oran": 126.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2016-05-20",
+     "tutar": 90000000.0,
+     "oran": 83.70535,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2017-04-11",
+     "tutar": 97843200.0,
+     "oran": 91.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2018-04-12",
+     "tutar": 115046400.0,
+     "oran": 107.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2019-04-19",
+     "tutar": 150151680.0,
+     "oran": 93.1,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2020-04-07",
+     "tutar": 166118400.0,
+     "oran": 103.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2021-03-30",
+     "tutar": 166118400.0,
+     "oran": 103.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2022-04-11",
+     "tutar": 241920000.0,
+     "oran": 150.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-04-11",
+     "tutar": 423360000.0,
+     "oran": 175.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-07-09",
+     "tutar": 752371200.0,
+     "oran": 311.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-04-15",
+     "tutar": 1693440000.0,
+     "oran": 700.0,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-04-07",
+     "tutar": 2552256000.0,
+     "oran": 1055.0,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  },
+  "ZERGY": {
+   "tarih": "2026-11-30",
+   "fiyat": 3.73,
+   "pd": 2334980011.94,
+   "sermaye": 626000000.0,
+   "temettu": []
+  },
+  "ZGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 14.07,
+   "pd": 2961625541.51287,
+   "sermaye": 210492225.0,
+   "temettu": []
+  },
+  "ZRGYO": {
+   "tarih": "2026-11-30",
+   "fiyat": 18.06,
+   "pd": 84766774693.33649,
+   "sermaye": 4693620000.0,
+   "temettu": [
+    {
+     "tarih": "2022-06-28",
+     "tutar": 14886755.0,
+     "oran": 0.31717,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2023-09-27",
+     "tutar": 23028037.33,
+     "oran": 0.49062,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2024-09-26",
+     "tutar": 196361348.0,
+     "oran": 4.18358,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2025-09-26",
+     "tutar": 286602294.0,
+     "oran": 6.10621,
+     "tip": "Nakit Temettü"
+    },
+    {
+     "tarih": "2026-06-25",
+     "tutar": 436271510.0,
+     "oran": 9.29499,
+     "tip": "Nakit Temettü"
+    }
+   ]
+  }
+ }
+}
