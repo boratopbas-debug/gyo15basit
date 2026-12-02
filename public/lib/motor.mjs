@@ -1,203 +1,112 @@
-// OSG15 basit — hesap motoru (tarayıcı ve Netlify fonksiyonları ortak kullanır).
-// Girdi: veri setindeki şirket satırı (basit.json), agent'ın yeni rapor katmanı (guncel), karar hafızası, TÜFE seviyeleri.
-// Çıktı: son 12 / 6 / 3 ay hasılat, kira, FAVÖK; bilanço; piyasa; flag'ler.
+// OSG15 basit — hesap motoru (tarayıcı ve agent ortak kullanır).
+// Kira zinciri: son rapor → aynı yılın ara raporları → son yıllık rapor. Kiranın bulunduğu ilk rapor seçilir,
+// kira/hasılat o raporun kendi tutarlarından hesaplanır. TÜFE düzeltmesi ya da yıllıklandırma yok.
+// Karar hafızası: rapora özel kira tutarı ya da kalıcı kural (hasılatın tamamı kira / kira yok).
 
-export const PENCERELER = [12, 6, 3];
-export const KALEMLER = [['hasilat', 'Hasılat'], ['kira', 'Kira geliri'], ['favok', 'FAVÖK']];
-
-/** iso ay sonundan n ay önceki ay sonu (YYYY-MM-DD) */
-export function ayGeri(iso, n) {
-  const [y, m] = iso.split('-').map(Number);
-  let yy = y, mm = m - n;
-  while (mm <= 0) { mm += 12; yy--; }
-  const son = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
-  return `${yy}-${String(mm).padStart(2, '0')}-${String(son).padStart(2, '0')}`;
-}
+// 2025 yıllıkta (önceki raporlarda) kira olarak tanımlanan kalemin 2026'da başka adla geçmesi (python ile aynı ifade)
+export const ESLEME = /FY25.*(aynı kalem|"Kira gelirleri")|Yurt ?[iİ]çi [sS]atış/i;
+const mn = x => (x == null ? '—' : (x / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' mn');
 export const donemKodu = (ay, donemSonu) => `${ay}A${donemSonu.slice(2, 4)}`;
 
-/** TÜFE seviyeleri: veri setindeki seviyeler + karar hafızasındaki (onaylı ya da önerilen) yeni dönem seviyeleri */
-export function tufeTablosu(taban, hafiza) {
-  const T = { ...taban }, durum = {};
-  for (const d of Object.values(hafiza || {})) {
-    if (d.tur !== 'tufe' || d.durum === 'reddedildi' || !(d.oneri?.deger > 0)) continue;
-    T[d.tarihSonu] = d.oneri.deger;
-    durum[d.tarihSonu] = d.durum;
-  }
-  return { T, durum };
-}
-const kf = (T, a, b) => (T[a] && T[b] ? T[b] / T[a] : null);
-
-/** Kira kararlarını rapor serisine uygular. Kalıcı kural (tamami/sifir) tüm raporlara, dönemlik tutar kendi raporuna. */
+/** Karar hafızasını rapor zincirine uygular (kopya döner). */
 export function kiraUygula(k, raporlar, hafiza) {
   const kararlar = Object.values(hafiza || {}).filter(d => d.tur === 'kira' && d.k === k && d.durum !== 'reddedildi')
     .sort((a, b) => (a.donemSonu || '').localeCompare(b.donemSonu || '') || (a.olusma || '').localeCompare(b.olusma || ''));
-  const son = kararlar[kararlar.length - 1];
-  const kural = son && ['tamami', 'sifir'].includes(son.oneri?.tip) ? son : null;
-  const out = raporlar.map(r => ({ ...r, onceki: r.onceki ? { ...r.onceki } : undefined }));
-  for (const r of out) {
-    const d = kararlar.find(x => x.raporIdx === r.idx);
-    if (kural) {
-      r.kira = kural.oneri.tip === 'tamami' ? r.hasilat : 0;
-      if (r.onceki) r.onceki.kira = kural.oneri.tip === 'tamami' ? r.onceki.hasilat : 0;
-      r.kiraKarar = d || kural;
-    } else if (d && d.oneri?.tip === 'tutar') {
-      if (d.oneri.tutar != null) r.kira = d.oneri.tutar;
-      else r.kira = null;
-      if (r.onceki && d.oneri.oncekiTutar != null) r.onceki.kira = d.oneri.oncekiTutar;
-      r.kiraKarar = d;
+  const kurallar = kararlar.filter(d => ['tamami', 'sifir'].includes(d.oneri?.tip));
+  const kural = kurallar[kurallar.length - 1] || null;
+  return raporlar.map(r0 => {
+    const r = { ...r0 };
+    const d = kararlar.find(x => x.raporIdx === r.idx) || kararlar.find(x => x.donem === r.donem && x.donemSonu === r.donemSonu);
+    if (d) r.karar = d;
+    if (d && d.oneri?.tip === 'tutar' && d.oneri.tutar != null && (r.kira == null || Math.abs(d.oneri.tutar - r.kira) > 1)) {
+      r.kira = d.oneri.tutar;
+      r.tespit = d.durum === 'onaylandi' ? 'Karar (onaylı)' : 'Karar (onay bekliyor)';
+      r.kaynak = `Karar hafızası (${d.durum === 'onaylandi' ? `${d.onaylayan}, ${d.tarih}` : 'onay bekliyor'}): ${d.oneri.not || ''}`;
+    } else if (kural && (r.kira == null || (r.tespit || '').startsWith('Karar') || r.tespit === 'Eşleme')) {
+      const esl = ESLEME.test(kural.oneri.not || '');
+      r.kira = kural.oneri.tip === 'tamami' ? (r.hasilat ?? 0) : 0;
+      r.tespit = esl ? 'Eşleme' : kural.durum === 'onaylandi' ? 'Karar (onaylı)' : 'Karar (onay bekliyor)';
+      r.kaynak = `${kural.oneri.tip === 'tamami' ? 'Hasılatın tamamı kira' : 'Kira yok'} (karar hafızası${kural.durum === 'onaylandi' ? '' : ', onay bekliyor'}): ${kural.oneri.not || ''}`;
+      r.kuralKarar = kural;
     }
-  }
-  return out;
+    r.oran = r.kira != null && r.hasilat ? r.kira / r.hasilat : null;
+    return r;
+  });
 }
 
-/** Pencere değeri: son rapor (kümülatif) ve serideki raporlardan köprü. */
-export function pencere(rap, w, T, m) {
-  const N = rap[rap.length - 1];
-  const v = x => (x ? x[m] : null);
-  const cari = v(N);
-  if (cari == null) return { deger: null, yontem: 'yok' };
-  if (w === 12) {
-    if (N.ay === 12) return { deger: cari, yontem: 'yillik', cari };
-    if (N.yontem12?.[m] === 'yilliklandir') return { deger: cari * 12 / N.ay, yontem: 'yilliklandir', cari };
-    const fyS = ayGeri(N.donemSonu, N.ay);
-    const fy = rap.find(x => x.ay === 12 && x.donemSonu === fyS);
-    const once = N.onceki?.[m];
-    const k = fy ? kf(T, fy.donemSonu, N.donemSonu) : null;
-    if (fy && v(fy) != null && once != null && k) return { deger: cari + v(fy) * k - once, yontem: 'kopru', cari, cikan: v(fy), kf: k, onceki: once, cikanIdx: fy.idx };
-    return { deger: cari * 12 / N.ay, yontem: 'yilliklandir', cari };
-  }
-  if (w === N.ay) return { deger: cari, yontem: 'dogrudan', cari };
-  const bas = ayGeri(N.donemSonu, w);
-  if (w < N.ay) {
-    const ara = rap.find(x => x.donemSonu === bas && x.ay === N.ay - w);
-    const k = ara ? kf(T, ara.donemSonu, N.donemSonu) : null;
-    if (ara && v(ara) != null && k) return { deger: cari - v(ara) * k, yontem: 'kopru', cari, cikan: v(ara), kf: k, cikanIdx: ara.idx };
-  } else {
-    // pencere önceki mali yıla taşıyor: son rapor + (önceki yıllık − önceki yılın ara raporu)
-    const fyS = ayGeri(N.donemSonu, N.ay);
-    const fy = rap.find(x => x.ay === 12 && x.donemSonu === fyS);
-    const ara = rap.find(x => x.donemSonu === bas && x.ay === 12 - (w - N.ay));
-    const k1 = ara && fy ? kf(T, ara.donemSonu, fy.donemSonu) : null, k2 = fy ? kf(T, fy.donemSonu, N.donemSonu) : null;
-    if (fy && ara && v(fy) != null && v(ara) != null && k1 && k2)
-      return { deger: cari + (v(fy) - v(ara) * k1) * k2, yontem: 'kopru-yil', cari, cikan: v(ara), ek: v(fy), kf: k2, kf1: k1 };
-  }
-  return { deger: cari * w / N.ay, yontem: 'orantili', cari };
+/** Kiranın bulunduğu ilk rapor; onay bekleyen kurallar ancak başka hiçbir raporda okuma yoksa. */
+export function secim(rap) {
+  let i = rap.findIndex(x => x.kira != null && x.tespit !== 'Karar (onay bekliyor)');
+  if (i < 0) i = rap.findIndex(x => x.kira != null);
+  return i < 0 ? null : i;
 }
 
-const mn = x => (x == null ? '—' : (x / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' mn');
+function kiraFlagleri(rap, i, fl, hafiza, k) {
+  if (i == null) { fl('kritik', 'eksik', 'kira', `Kira geliri hiçbir raporda (${rap.map(x => x.donem).join(', ')}) bulunamadı; Onaylar sekmesinden girilebilir`); return; }
+  const x = rap[i];
+  if (i > 0) fl('uyari', 'kaynak', 'kira', `Kira ${rap.slice(0, i).map(y => y.donem).join(', ')} raporunda bulunamadı; kira ve kira/hasılat ${x.donem} raporundan (${(x.kaynak || '').slice(0, 160)})`);
+  if (x.tespit === 'Eşleme') fl('uyari', 'esleme', 'kira', `${x.donem}: kalem bu raporda "kira" adıyla geçmiyor; önceki raporlardaki tanıma göre değerlendirildi — ${(x.kaynak || '').slice(0, 260)}`);
+  else if (x.tespit === 'Yorum') {
+    const not = rap[0].karar?.oneri?.not || '';
+    if (ESLEME.test((x.kaynak || '') + ' ' + not)) fl('uyari', 'esleme', 'kira', `Kalem ${x.donem} raporunda "kira" adıyla geçmiyor; önceki raporlarda kira olarak tanımlandığı için kira kabul edildi: ${(x.kaynak || '').slice(0, 260)}`);
+    else fl('uyari', 'cikarim', 'kira', `${x.donem} kira tutarı dipnotta tek ve açık bir kira satırı değil: ${(x.kaynak || '').slice(0, 260)}`);
+  } else if (x.tespit === 'Karar (onay bekliyor)') fl('uyari', 'onay', 'kira', `${x.donem}: ${(x.kaynak || '').slice(0, 260)}`, { karar: (x.karar || x.kuralKarar)?.id });
+  else if (x.tespit === 'Karar (onaylı)') fl('bilgi', 'karar', 'kira', `${x.donem}: ${(x.kaynak || '').slice(0, 260)}`);
+  if (x.oran != null && x.oran > 1.0005) fl('kritik', 'oran', 'kira', `${x.donem} kira (${mn(x.kira)}) hasılattan (${mn(x.hasilat)}) büyük; raporlardan kontrol edin`);
+  for (const y of rap) if (y !== x && y.oran != null && y.oran > 1.0005) fl('bilgi', 'oran', 'kira', `${y.donem} raporunda okunan kira (${mn(y.kira)}) hasılattan (${mn(y.hasilat)}) büyük (seçilen rapor değil)`);
+  const kural = rap.find(y => y.kuralKarar)?.kuralKarar;
+  const okunan = rap.filter(y => ['Doğrudan', 'Yorum'].includes(y.tespit) && (y.kira || 0) > 0).map(y => y.donem);
+  if (kural?.oneri?.tip === 'sifir' && okunan.length) fl('uyari', 'celiski', 'kira', `Karar hafızası 'kira yok' diyor ama ${okunan.join(', ')} raporunda kira satırı okundu; zincir okunan raporu kullandı`);
+  const or = rap.filter(y => y.oran != null && ['Doğrudan', 'Yorum'].includes(y.tespit)).map(y => [y.donem, y.oran]);
+  if (or.length > 1 && Math.max(...or.map(a => a[1])) - Math.min(...or.map(a => a[1])) > 0.15)
+    fl('bilgi', 'oran', 'kira', 'Kira/hasılat raporlar arasında farklı: ' + or.map(([d, o]) => `${d} %${(o * 100).toFixed(0)}`).join(', '));
+  // agent'ın eklediği raporda kira okunmadıysa karar bilgisi
+  if (rap[0].agent && rap[0].kira == null && rap[0].karar?.durum === 'bekliyor')
+    fl('bilgi', 'onay', 'kira', `${rap[0].donem} raporu agent tarafından işlendi; dipnottaki kira tutarı Onaylar'dan girilirse zincir bu raporu kullanır`, { karar: rap[0].karar.id });
+}
 
 /** Temettü: takvim yılı (ödenen + kararlı taksit) ve son 365 gün */
 export function temettu(liste, tarih) {
-  const yil = tarih.slice(0, 4), t = new Date(tarih), once = new Date(t.getTime() - 365 * 864e5);
+  const yil = (tarih || '').slice(0, 4), t = new Date(tarih), once = new Date(t.getTime() - 365 * 864e5);
   const y = (liste || []).filter(x => x.tarih.slice(0, 4) === yil);
   const l = (liste || []).filter(x => { const d = new Date(x.tarih); return d > once && d <= t; });
   return { yil: y.reduce((s, x) => s + x.tutar, 0), ltm: l.reduce((s, x) => s + x.tutar, 0), odemeler: y };
 }
 
-/** Bir şirketin tüm görünür değerleri ve flag'leri. */
+/** Agent katmanı veri setindeki raporlardan yeni mi? */
+export function yeniMi(base, g) {
+  const a = g?.kiraRaporlar?.[0], b = base.kiraRaporlar?.[0];
+  return !!(a && b && (a.donemSonu > b.donemSonu || (a.donemSonu === b.donemSonu && a.idx > b.idx)));
+}
+
 export function satirHesapla(base, ctx) {
-  const { guncel = {}, hafiza = {}, T, tufeDurum = {}, piyasa = {} } = ctx;
-  const k = base.k;
-  const g = guncel[k];
-  const gs = g?.raporlar?.[g.raporlar.length - 1], bs = base.raporlar?.[base.raporlar.length - 1];
-  const yeni = !!(gs && bs && (gs.donemSonu > bs.donemSonu || (gs.donemSonu === bs.donemSonu && gs.idx > bs.idx)));
-  const kaynakRap = yeni ? g.raporlar : base.raporlar;
-  if (!kaynakRap || !kaynakRap.length) return { ...base, akim: null, flags: base.flags || [] };
-  const rap = kiraUygula(k, kaynakRap, hafiza);
-  const N = rap[rap.length - 1];
-  const donem = donemKodu(N.ay, N.donemSonu);
-  const bil = yeni ? g.bilanco : { dd: base.dd, ozkaynak: base.ozkaynak, ta: base.ta, ca: base.ca, tl: base.tl, cl: base.cl, nd: base.nd, ndDetay: base.ndDetay };
-  const pz = piyasa[k] && piyasa[k].tarih > (base.fiyatTarihi || '') ? piyasa[k] : { tarih: base.fiyatTarihi, fiyat: base.fiyat, pd: base.pd, temettu: base.temettuListe };
-  const tem = temettu(pz.temettu || base.temettuListe, pz.tarih || base.fiyatTarihi);
-
-  const akim = {};
-  for (const w of PENCERELER) {
-    akim[w] = {};
-    for (const [m] of KALEMLER) akim[w][m] = pencere(rap, w, T, m);
-  }
-  // python veri setinin özel yöntemlerini (elle düzeltme, motor çıktısı) yeni rapor gelene kadar koru
-  if (!yeni && base.akim) {
-    for (const w of PENCERELER) for (const [m] of KALEMLER) {
-      const p = base.akim[String(w)]?.[m];
-      if (p && p.deger != null && akim[w][m].deger != null && Math.abs(p.deger - akim[w][m].deger) > Math.max(1, Math.abs(p.deger) * 1e-6)) {
-        // kira kararı veri setinden farklıysa farkı yansıt (pencere kümülatif farkı 1:1 taşır), değilse veri setindeki değer
-        const fark = m === 'kira' ? (N.kira ?? 0) - (base.raporlar[base.raporlar.length - 1].kira ?? 0) : 0;
-        const kuralli = N.kiraKarar && ['tamami', 'sifir'].includes(N.kiraKarar.oneri?.tip) && m === 'kira';
-        if (!kuralli) akim[w][m] = { ...akim[w][m], deger: p.deger + fark, yontem: p.yontem === 'kopru' ? 'veri seti' : p.yontem, motor: true };
-      }
-    }
-  }
-
+  const { guncel = {}, hafiza = {}, piyasa = {} } = ctx;
+  const k = base.k, g = guncel[k];
+  const yeni = yeniMi(base, g);
+  const kaynak = yeni ? g : base;
+  if (!kaynak.kiraRaporlar?.length) return { ...base, flags: base.flags || [], kiraRaporlar: [], kiraSecim: null };
+  const rap = kiraUygula(k, kaynak.kiraRaporlar, hafiza);
+  const i = secim(rap);
   const flags = [];
   const fl = (seviye, tur, alan, metin, ek = {}) => flags.push({ seviye, tur, alan, metin, ...ek });
-  // veri setinin flag'leri (yeniden hesaplananlar hariç)
-  if (!yeni) for (const x of base.flags || []) if (!['oran'].includes(x.tur) && !(x.tur === 'eksik' && /^(kira|hasilat|favok)\d+$/.test(x.alan))) flags.push(x);
-  if (yeni) for (const x of g.flags || []) flags.push(x);
-
-  // kontrol kararları: onaylı düzeltmeleri uygula
-  const kontrol = Object.values(hafiza).filter(d => d.tur === 'kontrol' && d.k === k && d.donem === donem);
-  for (const d of kontrol) {
-    const mm = d.alan.match(/^(kira|hasilat|favok)(12|6|3)$/);
-    if (!mm) continue;
-    if (d.durum === 'onaylandi' && d.secim && d.secim !== 'mevcut' && d.uygulanan != null) {
-      akim[mm[2]][mm[1]] = { ...akim[mm[2]][mm[1]], deger: d.uygulanan, yontem: 'elle (karar)', karar: d.id };
-    }
-  }
-  const kontrolEdildi = (alan) => kontrol.find(d => d.alan === alan && d.durum === 'onaylandi');
-
-  for (const w of PENCERELER) {
-    const h = akim[w].hasilat.deger, ki = akim[w].kira.deger;
-    for (const [m, ad] of KALEMLER) if (akim[w][m].deger == null) fl('kritik', 'eksik', `${m}${w}`, `${ad} (son ${w} ay) hesaplanamadı: köprü için gereken rapor ya da tutar yok`);
-    if (h != null && ki != null) {
-      const ref = N.hasilat ? (N.kira ?? 0) / N.hasilat : null;
-      const kd = kontrolEdildi(`kira${w}`);
-      let sorun = null;
-      if (h <= 0 && ki > 0) sorun = `Son ${w} ay hasılat ${mn(h)} (sıfır/negatif) ama kira ${mn(ki)}: dönem düzeltmesi/sınıflama farkı; raporlardan kontrol edin`;
-      else if (h > 0 && ki > h * 1.0005) sorun = `Son ${w} ay kira (${mn(ki)}) hasılattan (${mn(h)}) büyük, oran %${(ki / h * 100).toFixed(0)}. Köprüdeki dönem düzeltmesi/yeniden sınıflama kaynaklı olabilir. Referans: son raporun kümülatif kira/hasılat oranı %${((ref || 0) * 100).toFixed(0)}`;
-      else if (ki < 0) sorun = `Son ${w} ay kira negatif (${mn(ki)}): köprü bileşenleri kontrol edilmeli`;
-      if (sorun) {
-        if (kd) fl('bilgi', 'kontrol', `kira${w}`, `Kontrol edildi (${kd.onaylayan}, ${kd.tarih}): ${kd.secim === 'mevcut' ? 'mevcut değer kabul edildi' : 'değer düzeltildi'}. ${sorun}`);
-        else fl('kritik', 'oran', `kira${w}`, sorun, { oneri: h > 0 && ref != null ? h * Math.min(1, ref) : null });
-      }
-      if (h < -1e4) fl('kritik', 'oran', `hasilat${w}`, `Son ${w} ay hasılat negatif (${mn(h)}): önceki dönem raporu yeniden düzenlenmiş olabilir`);
-    }
-    const yk = akim[w].kira.yontem, yh = akim[w].hasilat.yontem;
-    if (yk !== yh && !akim[w].kira.motor && ![yk, yh].includes('yok') && !yk.startsWith('elle'))
-      fl('uyari', 'yontem', `kira${w}`, `Son ${w} ay: kira "${yk}", hasılat "${yh}" yöntemiyle hesaplandı; oran iki farklı yöntemi karşılaştırıyor`);
-    if (yeni && akim[w].hasilat.yontem === 'orantili') fl('uyari', 'tahmini', `hasilat${w}`, `Son ${w} ay: köprü için ara rapor yok, dönem × ${w}/${N.ay} ile orantılandı`);
-    if (yeni && w === 12 && akim[w].hasilat.yontem === 'yilliklandir') fl('uyari', 'tahmini', 'hasilat12', `Son 12 ay: yıllık rapor ya da önceki yıl tutarı yok, dönem × 12/${N.ay} ile yıllıklandırıldı`);
-  }
-  // kira kararı onay bekliyor
-  const kk = N.kiraKarar;
-  if (kk && kk.durum === 'bekliyor') fl('uyari', 'onay', 'kira', `Kira tespiti (${kk.donem}) karar hafızasında onay bekliyor: ${kk.oneri?.tip === 'tutar' ? (kk.oneri.tutar == null ? 'tutar girilmedi' : mn(kk.oneri.tutar)) : kk.oneri?.tip === 'tamami' ? 'hasılatın tamamı kira' : 'kira yok'}`, { karar: kk.id });
-  if (kk && kk.durum === 'bekliyor' && kk.oneri?.tip === 'tutar' && /^Tahmini/.test(kk.oneri.oncekiNot || ''))
-    fl('uyari', 'tahmini', 'kira12', `Son 12 ay kira: önceki yılın aynı dönem kirası tahmini (${kk.oneri.oncekiNot}). Onaylar sekmesinden girin`, { karar: kk.id });
-  if (kk && kk.oneri?.tip === 'tutar' && kk.oneri.tutar == null) fl('kritik', 'eksik', 'kira', `${donem} kira tutarı girilmedi; Onaylar sekmesinden dipnottaki tutarı girin`, { karar: kk.id });
-  // TÜFE onayı
-  for (const r of rap) if (tufeDurum[r.donemSonu] === 'bekliyor' && r === N) fl('uyari', 'tufe', 'genel', `${r.donemSonu} TÜFE seviyesi agent önerisi, onay bekliyor (köprüler bu katsayıyla hesaplandı)`);
-  for (const d of kontrol) if (d.durum === 'bekliyor' && !flags.some(f => f.alan === d.alan && f.tur === 'oran')) {
-    // sorun ortadan kalktıysa karar yine de listede kalır (bilgi)
-  }
-  if (!bil.ta) fl('kritik', 'eksik', 'ta', 'Toplam varlıklar yok');
+  for (const x of (yeni ? g.flags : base.flags) || []) if (x.alan !== 'kira') flags.push(x);
+  kiraFlagleri(rap, i, fl, hafiza, k);
+  const pz = piyasa[k] && piyasa[k].tarih > (base.fiyatTarihi || '') ? piyasa[k] : { tarih: base.fiyatTarihi, fiyat: base.fiyat, pd: base.pd, temettu: base.temettuListe };
+  const tem = temettu(pz.temettu || base.temettuListe, pz.tarih || base.fiyatTarihi);
   if (!pz.pd) fl('kritik', 'eksik', 'pd', 'Piyasa değeri yok');
-
+  const s = rap[0], x = i != null ? rap[i] : null;
   return {
-    k, u: base.u, donemSonu: N.donemSonu, ay: N.ay, donem, rapor: yeni ? g.rapor : base.rapor, faaliyet: yeni ? g.faaliyet : base.faaliyet,
-    yillikRapor: base.yillikRapor, nitelik: yeni ? g.nitelik : base.nitelik, yeniRapor: !!yeni,
-    fiyatTarihi: pz.tarih, fiyat: pz.fiyat, pd: pz.pd, ...bil,
+    k, u: base.u, donem: s.donem, donemSonu: s.donemSonu, ay: s.ay, rapor: s.url, faaliyet: s.faaliyet, yeniRapor: yeni,
+    fiyatTarihi: pz.tarih, fiyat: pz.fiyat, pd: pz.pd,
+    dd: kaynak.dd, ozkaynak: kaynak.ozkaynak, ta: kaynak.ta, ca: kaynak.ca, tl: kaynak.tl, cl: kaynak.cl, nd: kaynak.nd,
+    hasilat: s.hasilat, favok: s.favok, yillik: kaynak.yillik ?? base.yillik,
     temettuYil: tem.yil, temettuLtm: tem.ltm, temettuOdemeler: tem.odemeler,
-    akim, raporlar: rap, kiraKarar: kk, flags,
-    kiraKaynak: N.agent && kk ? `Karar hafızası, ${kk.durum === 'onaylandi' ? `onaylı (${kk.onaylayan}, ${kk.tarih})` : 'onay bekliyor (agent önerisi)'}: ${kk.oneri?.not || ''}` : N.kiraKaynak,
+    kiraRaporlar: rap, kiraSecim: i, kira: x?.kira ?? null, kiraHasilat: x?.hasilat ?? null, kiraOran: x?.oran ?? null,
+    kiraDonem: x?.donem ?? null, kiraTespit: x?.tespit ?? null, kiraKarar: s.karar || s.kuralKarar || null, flags,
   };
 }
 
-/** Tüm satırlar */
 export function hesapla(veri, durum = {}) {
-  const hafiza = durum.hafiza || {};
-  const { T, durum: tufeDurum } = tufeTablosu(veri.tufe, hafiza);
-  const ctx = { guncel: durum.guncel || {}, hafiza, T, tufeDurum, piyasa: durum.piyasa || {} };
-  return veri.satirlar.filter(r => r.raporlar).map(r => satirHesapla(r, ctx));
+  const ctx = { guncel: durum.guncel || {}, hafiza: durum.hafiza || {}, piyasa: durum.piyasa || {} };
+  return veri.satirlar.filter(r => r.kiraRaporlar).map(r => satirHesapla(r, ctx));
 }
-
-/** Karar hafızası: başlangıç + kalıcı depodaki (depodaki kazanır) */
-export const hafizaBirlestir = (baslangic, depo) => ({ ...baslangic, ...(depo || {}) });

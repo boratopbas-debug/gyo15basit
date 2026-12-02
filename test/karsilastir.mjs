@@ -1,17 +1,17 @@
+// Motorun (JS) kira zinciri ve flag'lerinin python veri setiyle aynı olduğunu kontrol eder.
 import fs from 'node:fs';
-import { pencere, kiraUygula, tufeTablosu, PENCERELER, KALEMLER } from '../public/lib/motor.mjs';
+import { hesapla } from '../public/lib/motor.mjs';
 const veri = JSON.parse(fs.readFileSync('public/data/basit.json'));
 const hafiza = JSON.parse(fs.readFileSync('public/data/hafiza-baslangic.json'));
-const { T } = tufeTablosu(veri.tufe, hafiza);
-let n = 0, fark = 0;
-for (const r of veri.satirlar) {
-  if (!r.raporlar) continue;
-  const rap = kiraUygula(r.k, r.raporlar, hafiza);
-  for (const w of PENCERELER) for (const [m] of KALEMLER) {
-    const js = pencere(rap, w, T, m), py = r.akim[String(w)][m];
-    n++;
-    const ok = (js.deger == null && py.deger == null) || (js.deger != null && py.deger != null && Math.abs(js.deger - py.deger) <= Math.max(1, Math.abs(py.deger) * 1e-6));
-    if (!ok) { fark++; console.log(r.k, w, m, 'js', js.deger?.toFixed(0), js.yontem, 'py', py.deger?.toFixed(0), py.yontem); }
-  }
+const rows = Object.fromEntries(hesapla(veri, { hafiza }).map(r => [r.k, r]));
+let fark = 0;
+for (const b of veri.satirlar) {
+  const r = rows[b.k]; if (!r) continue;
+  const py = b.kiraRaporlar[b.kiraSecim];
+  const js = r.kiraRaporlar[r.kiraSecim];
+  const fP = b.flags.filter(f => f.alan === 'kira').map(f => f.seviye + ':' + f.tur).sort().join(',');
+  const fJ = r.flags.filter(f => f.alan === 'kira').map(f => f.seviye + ':' + f.tur).sort().join(',');
+  const ok = py?.donem === js?.donem && Math.abs((py?.kira ?? -1) - (js?.kira ?? -1)) < 1 && py?.tespit === js?.tespit && fP === fJ;
+  if (!ok) { fark++; console.log(b.k, 'py', py?.donem, py?.kira, py?.tespit, fP, '| js', js?.donem, js?.kira, js?.tespit, fJ); }
 }
-console.log('karşılaştırma', n, 'fark', fark);
+console.log('şirket', veri.satirlar.length, 'fark', fark);

@@ -1,8 +1,8 @@
 // OSG15 basit — site: Veri, Onaylar, Karar hafızası, Agent sekmeleri ve güncel Excel.
-import { hesapla, KALEMLER, PENCERELER } from './lib/motor.mjs';
+import { hesapla } from './lib/motor.mjs';
 
 const S = { veri: null, durum: { hafiza: {}, gunluk: [], guncel: {}, piyasa: {}, agent: {} }, rows: [], cevrimdisi: false,
-  sekme: 'veri', w: '12', ara: '', flag: false, sira: 'k', yon: 1, acik: null, hFiltre: 'bekliyor', hAra: '', hAcik: null, gFiltre: 'hepsi', calisiyor: false };
+  sekme: 'veri', ara: '', flag: false, sira: 'k', yon: 1, acik: null, hFiltre: 'bekliyor', hAra: '', hAcik: null, gFiltre: 'hepsi', calisiyor: false };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const MUT = '<span class="mut">—</span>';
@@ -15,7 +15,7 @@ const bol = (a, b) => (a == null || !b) ? null : a / b;
 const sayi = s => { const t = String(s ?? '').trim().replace(/\s/g, '').replace(/\./g, '').replace(',', '.'); return t === '' ? null : Number(t); };
 const kullanici = () => localStorage.getItem('osg15-kullanici') || '';
 const ROW = k => S.rows.find(r => r.k === k);
-const YONTEM = { kopru: 'köprü', 'kopru-yil': 'köprü (önceki yıl üzerinden)', yillik: 'yıllık rapor', yilliklandir: 'yıllıklandırma', dogrudan: 'rapor = pencere', orantili: 'orantılama', 'veri seti': 'veri seti', yok: 'hesaplanamadı' };
+const TESPIT_SINIF = t => !t ? 'krit' : ['Yorum', 'Eşleme', 'Karar (onay bekliyor)'].includes(t) ? 'uy' : '';
 
 // ------------------------------------------------------------------ yükleme
 async function yukle() {
@@ -52,23 +52,22 @@ function ciz() {
 // ------------------------------------------------------------------ Veri
 const nf = (r, s) => r.flags.filter(f => f.seviye === s).length;
 function kolonlar() {
-  const w = S.w, y = w === '12' ? 1 : 12 / +w;
-  const ak = (r, k) => r.akim?.[w]?.[k]?.deger;
   return [
     ['k', 'Kod', '', r => `<b>${r.k}</b>${r.yeniRapor ? ' <span class="rozet n" title="Agent yeni raporu işledi">yeni</span>' : ''}`, r => r.k, 'l', ['genel']],
     ['u', 'Şirket', '', r => esc(r.u), r => r.u, 'l'],
-    ['donemSonu', 'Dönem', 'son rapor', r => `${r.donemSonu ?? ''} <span class="mut">(${r.ay ?? ''} ay)</span>`, r => r.donemSonu],
+    ['donem', 'Son rapor', '', r => esc(r.donem || ''), r => r.donemSonu],
     ['pd', 'Piyasa değeri', 'mn TL', r => mn(r.pd), r => r.pd, '', ['pd']],
     ['dd', 'Defter değeri', 'mn TL', r => mn(r.dd), r => r.dd, '', ['dd']],
     ['ta', 'Varlıklar', 'mn TL', r => mn(r.ta), r => r.ta, '', ['ta']],
     ['tl', 'Yükümlülükler', 'mn TL', r => mn(r.tl), r => r.tl, '', ['tl']],
-    ['has', 'Hasılat', `son ${w} ay, mn TL`, r => mn(ak(r, 'hasilat')), r => ak(r, 'hasilat'), '', ['hasilat', 'hasilat' + w]],
-    ['kira', 'Kira geliri', `son ${w} ay, mn TL`, r => mn(ak(r, 'kira')), r => ak(r, 'kira'), '', ['kira', 'kira' + w]],
-    ['fav', 'FAVÖK', `son ${w} ay, mn TL`, r => mn(ak(r, 'favok')), r => ak(r, 'favok'), '', ['favok', 'favok' + w]],
-    ['kg', 'Kira / Hasılat', `son ${w} ay`, r => yz(bol(ak(r, 'kira'), ak(r, 'hasilat'))), r => bol(ak(r, 'kira'), ak(r, 'hasilat')), '', ['kira' + w]],
-    ['kv', 'Kira / Varlık', w === '12' ? '12 ay' : 'yıllık', r => yz(bol(ak(r, 'kira') * y, r.ta), 2), r => bol(ak(r, 'kira') * y, r.ta)],
+    ['has', 'Hasılat', 'son rapor, mn TL', r => mn(r.hasilat), r => r.hasilat, '', ['hasilat']],
+    ['fav', 'FAVÖK', 'son rapor, mn TL', r => mn(r.favok), r => r.favok],
+    ['kira', 'Kira geliri', 'kira raporu, mn TL', r => mn(r.kira), r => r.kira, '', ['kira']],
+    ['kd', 'Kira raporu', '', r => r.kiraDonem ? `${esc(r.kiraDonem)}${r.kiraDonem !== r.donem ? ' <span class="rozet u" title="Son raporda kira bulunamadı">↩</span>' : ''}` : MUT, r => r.kiraDonem],
+    ['kt', 'Tespit', '', r => `<span class="chip">${esc(r.kiraTespit || 'yok')}</span>`, r => r.kiraTespit],
+    ['kg', 'Kira / Hasılat', 'kira raporundan', r => yz(r.kiraOran), r => r.kiraOran, '', ['kira']],
     ['pddd', 'PD / DD', '', r => kat(bol(r.pd, r.dd)), r => bol(r.pd, r.dd)],
-    ['fdf', 'FD / FAVÖK', w === '12' ? '12 ay' : 'yıllık', r => kat(bol(r.pd + r.nd, ak(r, 'favok') * y)), r => bol(r.pd + r.nd, ak(r, 'favok') * y)],
+    ['fdf', 'FD / FAVÖK', '2025 yıllık', r => kat(bol(r.pd + r.nd, r.yillik?.favok)), r => bol(r.pd + r.nd, r.yillik?.favok)],
     ['dy', 'Temettü verimi', 'takvim yılı', r => yz(bol(r.temettuYil, r.pd), 2), r => bol(r.temettuYil, r.pd), '', ['temettu']],
     ['cr', 'Cari oran', '', r => kat(bol(r.ca, r.cl)), r => bol(r.ca, r.cl), '', ['ca', 'cl']],
     ['lev', 'Yük. / Varlık', '', r => yz(bol(r.tl, r.ta)), r => bol(r.tl, r.ta)],
@@ -77,22 +76,21 @@ function kolonlar() {
 }
 function hucreSinif(r, alanlar) {
   if (!alanlar) return '';
-  const f = r.flags.filter(x => x.seviye !== 'bilgi' && alanlar.includes(x.alan) && (!/^(kira|hasilat|favok)(12|6|3)$/.test(x.alan) || x.alan.endsWith(S.w)));
+  const f = r.flags.filter(x => x.seviye !== 'bilgi' && alanlar.includes(x.alan));
   return f.some(x => x.seviye === 'kritik') ? 'krit' : f.length ? 'uy' : '';
 }
 function detay(r) {
-  const kp = KALEMLER.map(([key, ad]) => {
-    const a = r.akim?.[S.w]?.[key] || {};
-    let f = YONTEM[a.yontem] || a.yontem;
-    if (a.yontem === 'kopru') f = S.w === '12' ? `${mn(a.cari)} + ${mn(a.cikan)} × ${a.kf?.toFixed(4)} − ${mn(a.onceki)}` : `${mn(a.cari)} − ${mn(a.cikan)} × ${a.kf?.toFixed(4)}`;
-    if (a.yontem === 'kopru-yil') f = `${mn(a.cari)} + (${mn(a.ek)} − ${mn(a.cikan)} × ${a.kf1?.toFixed(4)}) × ${a.kf?.toFixed(4)}`;
-    return `<div><b>${ad} — son ${S.w} ay: ${mn(a.deger)} mn TL</b><span class="mut">${f}</span>${key === 'kira' ? `<br><span class="mut">${esc(r.kiraKaynak || '')}</span>` : ''}</div>`;
-  }).join('');
+  const satirlar = (r.kiraRaporlar || []).map((x, i) => `<tr${i === r.kiraSecim ? ' style="background:#e2efda"' : ''}>
+      <td><b>${esc(x.donem)}</b>${i === r.kiraSecim ? ' <span class="rozet o">seçilen</span>' : ''}</td><td>${mn(x.hasilat)}</td><td>${mn(x.kira)}</td><td>${yz(x.oran)}</td>
+      <td class="${TESPIT_SINIF(x.tespit)}">${esc(x.tespit || 'bulunamadı')}</td><td style="white-space:normal;text-align:left">${esc((x.kaynak || '').slice(0, 300))}</td>
+      <td><a href="${x.url}" target="_blank" rel="noopener">KAP</a>${x.faaliyet ? ` · <a href="${x.faaliyet}" target="_blank" rel="noopener">FR</a>` : ''}</td></tr>`).join('');
   const kk = r.kiraKarar;
   const karar = kk ? `<div class="fl ${kk.durum === 'bekliyor' ? 'uyari' : 'bilgi'}"><b>Kira kararı (${esc(kk.donem)})</b> · ${kararOzet(kk)} · ${kk.durum === 'onaylandi' ? `onaylı (${esc(kk.onaylayan)}, ${esc(kk.tarih)})` : '<b>onay bekliyor</b>'} · <a class="lnk" data-git="${esc(kk.id)}">karara git</a></div>` : '';
   const fl = r.flags.map(f => `<div class="fl ${f.seviye}"><b>${f.seviye}</b> · ${esc(f.metin)}${f.karar ? ` · <a class="lnk" data-git="${esc(f.karar)}">onaya git</a>` : ''}</div>`).join('') || '<span class="mut">Flag yok</span>';
-  return `${karar}<div>${fl}</div><div class="kopru">${kp}</div>
-    <div style="margin-top:8px" class="mut">Kaynak: <a href="${r.rapor}" target="_blank" rel="noopener">son finansal rapor</a>${r.faaliyet ? ` · <a href="${r.faaliyet}" target="_blank" rel="noopener">faaliyet raporu</a>` : ''}${r.yillikRapor ? ` · <a href="${r.yillikRapor}" target="_blank" rel="noopener">yıllık rapor</a>` : ''} · fiyat ${r.fiyatTarihi}</div>`;
+  return `<b>Kira zinciri</b> <span class="mut">(son rapor → ara raporlar → 2025 yıllık; kiranın bulunduğu ilk rapor seçilir, tutarlar kümülatif mn TL)</span>
+    <table class="liste" style="margin:6px 0 10px"><thead><tr><th>Rapor</th><th>Hasılat</th><th>Kira</th><th>Kira/Hasılat</th><th>Tespit</th><th>Kaynak</th><th></th></tr></thead><tbody>${satirlar}</tbody></table>
+    ${karar}<div>${fl}</div>
+    <div style="margin-top:8px" class="mut">Fiyat ${r.fiyatTarihi} · 2025 yıllık hasılat ${mn(r.yillik?.hasilat)} mn, FAVÖK ${mn(r.yillik?.favok)} mn</div>`;
 }
 function vVeri() {
   const K = kolonlar();
@@ -105,119 +103,74 @@ function vVeri() {
   const tb = rows.map(r => `<tr class="sat" data-k="${r.k}">${K.map(c => `<td class="${c[5] || ''} ${hucreSinif(r, c[6])}">${c[3](r)}</td>`).join('')}</tr>`
     + (S.acik === r.k ? `<tr class="detay"><td colspan="${K.length}">${detay(r)}</td></tr>` : '')).join('');
   const top = s => S.rows.reduce((t, r) => t + nf(r, s), 0);
+  const geri = S.rows.filter(r => r.kiraDonem && r.kiraDonem !== r.donem).length;
   return `<div class="bar">
-      <div class="seg" id="pencere">${['12', '6', '3'].map(w => `<button data-w="${w}" class="${S.w === w ? 'on' : ''}">Son ${w} ay</button>`).join('')}</div>
       <input type="search" id="ara" placeholder="Kod ya da şirket ara" value="${esc(S.ara)}">
       <label class="chk"><input type="checkbox" id="sadeceFlag" ${S.flag ? 'checked' : ''}> Yalnızca flag'li</label>
-      <span class="ozet">${rows.length} şirket · ${top('kritik')} kritik, ${top('uyari')} uyarı flag</span>
+      <span class="ozet">${rows.length} şirket · kira ${geri} şirkette son rapordan değil · ${top('kritik')} kritik, ${top('uyari')} uyarı flag</span>
     </div>
     <div class="wrap"><table class="veri" id="t"><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
 }
 
 // ------------------------------------------------------------------ Onaylar
 function kararOzet(d) {
-  if (d.tur === 'kira') {
-    const o = d.oneri || {};
-    if (o.tip === 'tamami') return 'Hasılatın tamamı kira (kalıcı kural)';
-    if (o.tip === 'sifir') return 'Kira yok (kalıcı kural)';
-    return `Kira ${o.tutar == null ? 'tutarı girilmedi' : mn1(o.tutar)}${o.oncekiTutar != null ? ` · önceki yıl aynı dönem ${mn1(o.oncekiTutar)}` : ''}`;
-  }
-  if (d.tur === 'kontrol') {
-    if (d.durum === 'onaylandi') return d.secim === 'mevcut' ? `Mevcut değer kabul edildi (${mn1(d.oneri?.mevcut)})` : `Düzeltildi: ${mn1(d.uygulanan)}`;
-    return `Mevcut ${mn1(d.oneri?.mevcut)} · öneri ${mn1(d.oneri?.deger)}`;
-  }
-  if (d.tur === 'tufe') return `Seviye ${d.oneri?.deger?.toFixed(4) ?? '—'}${d.oneri?.n ? ` (${d.oneri.n} şirket)` : ''}`;
-  return '';
+  const o = d.oneri || {};
+  if (o.tip === 'tamami') return 'Hasılatın tamamı kira (kalıcı kural)';
+  if (o.tip === 'sifir') return 'Kira yok (kalıcı kural)';
+  return `Kira ${o.tutar == null ? 'tutarı girilmedi' : mn1(o.tutar)}`;
 }
-const KONU = d => d.tur === 'tufe' ? `TÜFE seviyesi · ${d.donem}` : `${d.k} · ${d.konu} · ${d.donem}`;
+const KONU = d => `${d.k} · ${d.konu} · ${d.donem}`;
 function kaynakLinkleri(d) {
   const k = d.kaynak || {};
   return [k.rapor && `<a href="${k.rapor}" target="_blank" rel="noopener">KAP bildirimi</a>`, k.pdf && `<a href="${k.pdf}" target="_blank" rel="noopener">dipnotlu PDF${k.pdfAd ? ` (${esc(k.pdfAd)})` : ''}</a>`,
     k.faaliyet && `<a href="${k.faaliyet}" target="_blank" rel="noopener">faaliyet raporu</a>`].filter(Boolean).join(' · ');
 }
-function kritikMi(d) { return d.tur === 'kontrol' || (d.tur === 'kira' && d.oneri?.tip === 'tutar' && d.oneri.tutar == null); }
+const kritikMi = d => d.oneri?.tip === 'tutar' && d.oneri.tutar == null && !d.olusturan?.startsWith('agent');
 
 function kartKira(d) {
   const r = ROW(d.k), o = d.oneri || {};
-  const N = r?.raporlar?.find(x => x.idx === d.raporIdx) || r?.raporlar?.[r.raporlar.length - 1];
+  const N = r?.kiraRaporlar?.find(x => x.idx === d.raporIdx);
+  const sec = r?.kiraRaporlar?.[r.kiraSecim];
   const has = N?.hasilat;
   const tip = o.tip || 'tutar';
   return `<div class="kv">
-      <div><span>Dönem hasılatı (kümülatif, ${esc(d.donem)})</span><b>${mn1(has)}</b></div>
-      <div><span>Öneri</span><b>${kararOzet(d)}</b></div>
+      <div><span>${esc(d.donem)} hasılatı (kümülatif)</span><b>${mn1(has)}</b></div>
+      <div><span>Karar / öneri</span><b>${kararOzet(d)}</b></div>
       ${tip === 'tutar' && o.tutar != null && has ? `<div><span>Kira / hasılat</span><b>${yz(o.tutar / has)}</b></div>` : ''}
-      <div><span>Kalıcılık</span><b>${d.kalicilik === 'kalici' ? 'Kalıcı (sonraki raporlarda otomatik)' : 'Bu dönem'}</b></div>
+      <div><span>Şu an kullanılan</span><b>${sec ? `${esc(sec.donem)} · ${yz(sec.oran)} (${esc(sec.tespit)})` : 'yok'}</b></div>
     </div>
-    ${o.not ? `<div class="mut">Not: ${esc(o.not)}</div>` : ''}${o.oncekiNot ? `<div class="mut">Önceki yıl: ${esc(o.oncekiNot)}</div>` : ''}
+    ${o.not ? `<div class="mut">${esc(o.not)}</div>` : ''}
     <form data-id="${esc(d.id)}" data-tur="kira" data-tip0="${tip}">
       <div class="secenek">
-        <label><input type="radio" name="tip" value="tutar" ${tip === 'tutar' ? 'checked' : ''}> Tutar (bu dönem)</label>
+        <label><input type="radio" name="tip" value="tutar" ${tip === 'tutar' ? 'checked' : ''}> Tutar (bu rapor)</label>
         <label><input type="radio" name="tip" value="tamami" ${tip === 'tamami' ? 'checked' : ''}> Hasılatın tamamı kira (kalıcı)</label>
         <label><input type="radio" name="tip" value="sifir" ${tip === 'sifir' ? 'checked' : ''}> Kira yok (kalıcı)</label>
       </div>
       <div class="satir" data-tutar ${tip === 'tutar' ? '' : 'hidden'}>
-        <label>Dönem kira geliri (TL, kümülatif)<input type="text" name="tutar" value="${tlTam(o.tutar)}" inputmode="decimal"></label>
-        <label>Önceki yıl aynı dönem kira (TL, karşılaştırmalı sütun)<input type="text" name="oncekiTutar" value="${tlTam(o.oncekiTutar)}" inputmode="decimal"></label>
+        <label>${esc(d.donem)} kira geliri (TL, kümülatif)<input type="text" name="tutar" value="${tlTam(o.tutar)}" inputmode="decimal"></label>
       </div>
-      <textarea name="not" placeholder="Not (isteğe bağlı): kaynak satırı, gerekçe"></textarea>
+      <textarea name="not" placeholder="Not (isteğe bağlı): dipnot satırı, kalemin adı, gerekçe"></textarea>
       <div class="eylem">${d.durum === 'bekliyor' ? '<button class="btn ana" data-e="onayla">Onayla</button>' : '<button class="btn ana" data-e="onayla">Kaydet</button><button class="btn" data-e="geri_al">Onayı geri al</button>'}
         <button class="btn" data-e="not">Yalnızca not ekle</button><span class="hata"></span></div>
     </form>`;
 }
-function kartKontrol(d) {
-  const o = d.oneri || {};
-  const mm = (d.alan || '').match(/^(kira|hasilat|favok)(12|6|3)$/);
-  const r = ROW(d.k);
-  const simdi = mm && r?.akim?.[mm[2]]?.[mm[1]];
-  const sorunVar = r?.flags?.some(f => f.alan === d.alan && f.tur === 'oran');
-  return `<div class="kv">
-      <div><span>Mevcut değer</span><b>${mn1(o.mevcut)}</b></div>
-      <div><span>Öneri</span><b>${mn1(o.deger)}</b></div>
-      ${mm ? `<div><span>Aynı pencere hasılatı</span><b>${mn1(r?.akim?.[mm[2]]?.hasilat?.deger)}</b></div>` : ''}
-      ${simdi ? `<div><span>Şu anki hesap</span><b>${mn1(simdi.deger)} (${esc(YONTEM[simdi.yontem] || simdi.yontem)})</b></div>` : ''}
-    </div>
-    ${o.not ? `<div class="mut">${esc(o.not)}</div>` : ''}
-    ${d.durum === 'bekliyor' && !sorunVar ? '<div class="mut"><b>Not:</b> Mevcut hesapta bu sorun artık görünmüyor (ör. kira kararı değişti). Kararı kapatabilirsin.</div>' : ''}
-    <form data-id="${esc(d.id)}" data-tur="kontrol">
-      <div class="secenek">
-        <label><input type="radio" name="secim" value="mevcut" ${!d.secim || d.secim === 'mevcut' ? 'checked' : ''}> Mevcut değeri kabul et</label>
-        ${o.deger != null ? `<label><input type="radio" name="secim" value="oneri" ${d.secim === 'oneri' ? 'checked' : ''}> Öneriyi uygula (${mn1(o.deger)})</label>` : ''}
-        <label><input type="radio" name="secim" value="deger" ${d.secim === 'deger' ? 'checked' : ''}> Değer gir</label>
-      </div>
-      <div class="satir" data-deger ${d.secim === 'deger' ? '' : 'hidden'}><label>Son ${mm ? mm[2] : ''} ay ${mm ? (mm[1] === 'kira' ? 'kira' : mm[1]) : ''} (TL)<input type="text" name="deger" value="${tlTam(d.uygulanan ?? o.deger)}" inputmode="decimal"></label></div>
-      <textarea name="not" placeholder="Not: raporlarda ne gördün?"></textarea>
-      <div class="eylem">${d.durum === 'bekliyor' ? '<button class="btn ana" data-e="onayla">Onayla</button><button class="btn tehlike" data-e="reddet">Kararı kapat (gerek yok)</button>' : '<button class="btn" data-e="geri_al">Onayı geri al</button>'}
-        <button class="btn" data-e="not">Yalnızca not ekle</button><span class="hata"></span></div>
-    </form>`;
-}
-function kartTufe(d) {
-  const o = d.oneri || {};
-  return `<div class="kv"><div><span>Önerilen seviye</span><b>${o.deger?.toFixed(6) ?? '—'}</b></div><div><span>Şirket sayısı</span><b>${o.n ?? '—'}</b></div></div>
-    <div class="mut">${esc(o.not || '')}</div>
-    <form data-id="${esc(d.id)}" data-tur="tufe">
-      <div class="satir"><label>Seviye (boş bırakırsan öneri onaylanır)<input type="text" name="deger" placeholder="${o.deger?.toFixed(6) ?? ''}"></label></div>
-      <textarea name="not" placeholder="Not (isteğe bağlı)"></textarea>
-      <div class="eylem">${d.durum === 'bekliyor' ? '<button class="btn ana" data-e="onayla">Onayla</button>' : '<button class="btn" data-e="geri_al">Onayı geri al</button>'}<span class="hata"></span></div>
-    </form>`;
-}
 function kart(d) {
-  const govde = d.tur === 'kira' ? kartKira(d) : d.tur === 'kontrol' ? kartKontrol(d) : kartTufe(d);
-  const r = d.k && d.k !== '_TUFE' ? ROW(d.k) : null;
+  const r = ROW(d.k);
   return `<div class="kart ${d.durum !== 'bekliyor' ? 'tamam' : kritikMi(d) ? 'kritik' : ''}" id="karar-${esc(d.id)}">
-    <h3>${esc(KONU(d))} ${d.kalicilik === 'kalici' ? '<span class="chip kalici">kalıcı</span>' : '<span class="chip">bu dönem</span>'}
+    <h3>${esc(KONU(d))} ${d.kalicilik === 'kalici' ? '<span class="chip kalici">kalıcı</span>' : '<span class="chip">bu rapor</span>'}
       ${d.durum === 'onaylandi' ? `<span class="rozet o">onaylı · ${esc(d.onaylayan)} · ${esc(d.tarih)}</span>` : d.durum === 'reddedildi' ? '<span class="rozet n">kapatıldı</span>' : '<span class="rozet u">onay bekliyor</span>'}</h3>
     <div class="alt">${r ? esc(r.u) + ' · ' : ''}Oluşturan: ${esc(d.olusturan || '—')}${d.olusma ? `, ${esc(d.olusma)}` : ''}${kaynakLinkleri(d) ? ' · ' + kaynakLinkleri(d) : ''}</div>
     ${d.gerekce ? `<div class="gerekce">${esc(d.gerekce)}</div>` : ''}
-    ${govde}
+    ${kartKira(d)}
     ${(d.notlar || []).length ? `<div class="gecmis">${d.notlar.map(n => `<div>💬 ${esc(n.kim)} (${esc(n.tarih)}): ${esc(n.metin)}</div>`).join('')}</div>` : ''}
-    ${(d.gecmis || []).length ? `<div class="gecmis">Geçmiş: ${d.gecmis.map(g => `${esc(g.degisim || g.tarih || '')} ${esc(g.durum || '')}${g.oneri?.tip ? ' · ' + esc(g.oneri.tip) : ''}${g.oneri?.tutar != null ? ' ' + mn1(g.oneri.tutar) : ''}${g.uygulanan != null ? ' ' + mn1(g.uygulanan) : ''}`).join(' → ')}</div>` : ''}
+    ${(d.gecmis || []).length ? `<div class="gecmis">Geçmiş: ${d.gecmis.map(g => `${esc(g.degisim || g.tarih || '')} ${esc(g.durum || '')}${g.oneri?.tip ? ' · ' + esc(g.oneri.tip) : ''}${g.oneri?.tutar != null ? ' ' + mn1(g.oneri.tutar) : ''}`).join(' → ')}</div>` : ''}
   </div>`;
 }
 function vOnay() {
   const B = bekleyenler().sort((a, b) => kritikMi(b) - kritikMi(a) || a.k.localeCompare(b.k));
   const yakin = Object.values(S.durum.hafiza).filter(d => d.durum !== 'bekliyor' && d.tarih && d.onaylayan && !/^(İlk tarama|Hafıza kuralı)/.test(d.onaylayan))
     .sort((a, b) => (b.tarih || '').localeCompare(a.tarih || '')).slice(0, 10);
-  return `<div class="bar"><span class="mut">Agent ve veri seti, kendi çözemediği noktaları burada onayına sunar. Onayladığın kalıcı kurallar (ör. "hasılatın tamamı kira") sonraki raporlarda otomatik uygulanır; dönemlik tutarlar her yeni raporda yeniden sorulur.</span></div>
+  return `<div class="bar"><span class="mut">Kira tespitinde yorum gerektiren noktalar burada. Onayladığın kalıcı kurallar ("hasılatın tamamı kira" / "kira yok") sonraki raporlarda otomatik uygulanır. Bir rapora tutar girersen zincir o raporu kullanır; girmezsen kiranın bulunduğu önceki rapor kullanılır.</span></div>
     <div class="kartlar">${B.length ? B.map(kart).join('') : '<div class="bos">Onay bekleyen karar yok.</div>'}
     ${yakin.length ? `<h3 style="margin:18px 0 0;font-size:13px;color:var(--mut)">Son verilen kararlar</h3>${yakin.map(kart).join('')}` : ''}</div>`;
 }
@@ -236,8 +189,8 @@ function vHafiza() {
   return `<div class="bar"><div class="seg" id="hfiltre">${Object.keys(f).map(k => `<button data-f="${k}" class="${S.hFiltre === k ? 'on' : ''}">${ad[k]} (${D.filter(f[k]).length})</button>`).join('')}</div>
     <input type="search" id="hara" placeholder="Şirket ya da konu ara" value="${esc(S.hAra)}"></div>
     <div class="wrap"><table class="liste"><thead><tr><th>Kod</th><th>Konu</th><th>Dönem</th><th>Karar</th><th>Kalıcılık</th><th>Durum</th><th>Oluşturan</th></tr></thead><tbody>
-    ${L.map(d => `<tr class="sat ${S.hAcik === d.id ? 'ac' : ''}" data-h="${esc(d.id)}"><td><b>${esc(d.k === '_TUFE' ? 'TÜFE' : d.k)}</b></td><td>${esc(d.konu)}</td><td>${esc(d.donem)}</td><td>${kararOzet(d)}</td>
-      <td>${d.kalicilik === 'kalici' ? '<span class="chip kalici">kalıcı</span>' : '<span class="chip">bu dönem</span>'}</td>
+    ${L.map(d => `<tr class="sat ${S.hAcik === d.id ? 'ac' : ''}" data-h="${esc(d.id)}"><td><b>${esc(d.k)}</b></td><td>${esc(d.konu)}</td><td>${esc(d.donem)}</td><td>${kararOzet(d)}</td>
+      <td>${d.kalicilik === 'kalici' ? '<span class="chip kalici">kalıcı</span>' : '<span class="chip">bu rapor</span>'}</td>
       <td>${d.durum === 'onaylandi' ? `<span class="rozet o">onaylı</span> <span class="mut">${esc(d.onaylayan)} · ${esc(d.tarih)}</span>` : d.durum === 'reddedildi' ? '<span class="rozet n">kapatıldı</span>' : '<span class="rozet u">bekliyor</span>'}</td>
       <td class="mut">${esc(d.olusturan || '')}</td></tr>
       ${S.hAcik === d.id ? `<tr><td colspan="7" style="padding:0">${kart(d)}</td></tr>` : ''}`).join('') || '<tr><td colspan="7" class="mut">Kayıt yok</td></tr>'}
@@ -250,7 +203,7 @@ function vAgent() {
   const a = S.durum.agent || {}, o = a.ozet || {};
   const G = (S.durum.gunluk || []).filter(g => S.gFiltre === 'hepsi' || g.tur === S.gFiltre);
   const guncel = Object.keys(S.durum.guncel || {});
-  return `<div class="bar"><span class="mut">Agent hafta içi her sabah 09:12'de KAP'ı tarar. Yeni GYO finansal raporunu bulunca XBRL'den bilanço, hasılat ve FAVÖK'ü çeker, 12/6/3 ay köprülerini kurar, karar hafızasındaki kalıcı kuralları uygular; çözemediğini (dönem kirası, kira &gt; hasılat, yeni dönem TÜFE seviyesi) Onaylar sekmesine bırakır. Günde bir kez İş Yatırım'dan piyasa değeri ve temettüyü tazeler.</span></div>
+  return `<div class="bar"><span class="mut">Agent hafta içi her sabah 09:12'de KAP'ı tarar. Yeni GYO finansal raporunu bulunca XBRL'den bilanço, hasılat ve FAVÖK'ü çeker ve raporu kira zincirinin başına ekler. Karar hafızasında onaylı kalıcı kural varsa kirayı kendisi belirler; yoksa (agent PDF okumadığı için) zincir önceki raporun kira/hasılatını kullanır ve Onaylar'a o raporun kira tutarını girme kararı düşer. Günde bir kez İş Yatırım'dan piyasa değeri ve temettüyü tazeler.</span></div>
     <div class="agent-kutu">
       <div><span class="n">${a.sonCalisma ? new Date(a.sonCalisma).toLocaleString('tr-TR') : '—'}</span><span class="l">Son çalışma</span></div>
       <div><span class="n">${esc(a.sonKontrol || '—')}</span><span class="l">KAP'ta taranan son gün</span></div>
@@ -301,16 +254,10 @@ async function gonder(form, eylem) {
       const tip = fd.get('tip');
       if (tip !== form.dataset.tip0) { govde.eylem = 'degistir'; govde.tip = tip; }
       if (tip === 'tutar') {
-        govde.tutar = sayi(fd.get('tutar')); govde.oncekiTutar = sayi(fd.get('oncekiTutar'));
+        govde.tutar = sayi(fd.get('tutar'));
         if (govde.tutar == null || isNaN(govde.tutar)) { hata.textContent = 'Dönem kira tutarını gir'; return; }
         if (govde.eylem === 'degistir') { govde.tip = 'tutar'; }
       }
-    } else if (form.dataset.tur === 'kontrol') {
-      govde.secim = fd.get('secim');
-      if (govde.secim === 'deger') { govde.deger = sayi(fd.get('deger')); if (govde.deger == null || isNaN(govde.deger)) { hata.textContent = 'Değer gir'; return; } }
-    } else if (form.dataset.tur === 'tufe') {
-      const v = String(fd.get('deger') || '').trim().replace(',', '.');
-      if (v) govde.deger = Number(v);
     }
   }
   if (eylem === 'not' && !govde.not) { hata.textContent = 'Not boş'; return; }
@@ -325,77 +272,71 @@ async function gonder(form, eylem) {
 function excel() {
   const XLSX = window.XLSX;
   const wb = XLSX.utils.book_new();
-  const H = ['Kod', 'Şirket', 'Dönem sonu', 'Rapor (ay)', 'Fiyat tarihi', 'Piyasa değeri (TL)', 'Defter değeri - ana ortaklık özkaynak (TL)', 'Toplam özkaynak (TL)',
-    'Toplam varlıklar (TL)', 'Dönen varlıklar (TL)', 'Toplam yükümlülükler (TL)', 'KV yükümlülükler (TL)', 'Net borç (TL)',
-    'Hasılat 12 ay', 'Hasılat 6 ay', 'Hasılat 3 ay', 'Kira 12 ay', 'Kira 6 ay', 'Kira 3 ay', 'FAVÖK 12 ay', 'FAVÖK 6 ay', 'FAVÖK 3 ay',
-    'Temettü takvim yılı', 'Temettü son 12 ay',
-    'PD/DD', 'Cari oran', 'Yükümlülük/Varlık', 'Temettü verimi (takvim yılı)', 'Temettü verimi (son 12 ay)', 'Firma değeri (TL)', 'FD/FAVÖK 12 ay',
-    'Kira/Hasılat 12 ay', 'Kira/Hasılat 6 ay', 'Kira/Hasılat 3 ay', 'Kira/Varlık 12 ay', 'Kira/Varlık 6 ay (yıllık)', 'Kira/Varlık 3 ay (yıllık)',
-    'Kritik flag', 'Uyarı flag', 'Bekleyen kira kararı', 'Yeni rapor (agent)', 'Flag özeti', 'KAP'];
-  const c = n => XLSX.utils.encode_col(n);
-  const col = Object.fromEntries(H.map((h, i) => [h, c(i)]));
-  const aoa = [H];
   const rows = [...S.rows].sort((a, b) => a.k.localeCompare(b.k));
+  // Kira raporları
+  const kr = [['Kod', 'Rapor', 'Dönem sonu', 'Hasılat (TL, kümülatif)', 'Kira geliri (TL, kümülatif)', 'Kira / Hasılat', 'Tespit', 'Seçilen', 'Kaynak / açıklama', 'KAP']];
+  const ref = {};
+  for (const r of rows) (r.kiraRaporlar || []).forEach((x, j) => {
+    const n = kr.length + 1;
+    ref[`${r.k}|${j}`] = n;
+    kr.push([r.k, x.donem, x.donemSonu, x.hasilat, x.kira, x.kira != null && x.hasilat ? { t: 'n', f: `IFERROR(E${n}/D${n},"")`, v: x.oran } : null,
+      x.tespit || 'Bulunamadı', j === r.kiraSecim ? 'EVET' : '', x.kaynak || '', x.url]);
+  });
+  const wk = XLSX.utils.aoa_to_sheet(kr);
+  for (let i = 2; i <= kr.length; i++) { for (const c of ['D', 'E']) if (wk[c + i]) wk[c + i].z = '#,##0'; if (wk['F' + i]) wk['F' + i].z = '0.0%'; }
+  wk['!cols'] = [8, 8, 11, 18, 18, 10, 20, 8, 100, 40].map(wch => ({ wch }));
+  wk['!autofilter'] = { ref: `A1:J${kr.length}` };
+
+  const H = ['Kod', 'Şirket', 'Son rapor', 'Fiyat tarihi', 'Piyasa değeri (TL)', 'Defter değeri - ana ortaklık özkaynak (TL)', 'Toplam varlıklar (TL)',
+    'Dönen varlıklar (TL)', 'Toplam yükümlülükler (TL)', 'KV yükümlülükler (TL)', 'Net borç (TL)', 'Hasılat - son rapor (TL)', 'FAVÖK - son rapor (TL)',
+    'Hasılat - 2025 yıllık (TL)', 'FAVÖK - 2025 yıllık (TL)', 'Kira raporu', 'Kira geliri (TL)', 'Hasılat - kira raporu (TL)', 'Kira tespiti',
+    'Temettü takvim yılı (TL)', 'Temettü son 12 ay (TL)', 'Kira / Hasılat', 'PD/DD', 'Cari oran', 'Yükümlülük/Varlık', 'Temettü verimi (takvim yılı)',
+    'Firma değeri (TL)', 'FD/FAVÖK (2025 yıllık)', 'Kritik flag', 'Uyarı flag', 'Bekleyen kira kararı', 'Yeni rapor (agent)', 'Flag özeti', 'KAP'];
+  const col = Object.fromEntries(H.map((h, i) => [h, XLSX.utils.encode_col(i)]));
+  const aoa = [H];
   rows.forEach((r, i) => {
-    const n = i + 2, A = (w, m) => r.akim?.[w]?.[m]?.deger ?? null;
+    const n = i + 2, C = h => `${col[h]}${n}`, g = (a, b) => (a == null || !b ? null : a / b);
     const F = (f, v) => ({ t: 'n', f, v: v == null || !isFinite(v) ? 0 : v });
-    const C = h => `${col[h]}${n}`;
-    const g = (a, b) => (a == null || !b ? null : a / b);
-    aoa.push([r.k, r.u, r.donemSonu, r.ay, r.fiyatTarihi, r.pd, r.dd, r.ozkaynak, r.ta, r.ca, r.tl, r.cl, r.nd,
-      A(12, 'hasilat'), A(6, 'hasilat'), A(3, 'hasilat'), A(12, 'kira'), A(6, 'kira'), A(3, 'kira'), A(12, 'favok'), A(6, 'favok'), A(3, 'favok'),
-      r.temettuYil, r.temettuLtm,
+    const kri = r.kiraSecim != null ? ref[`${r.k}|${r.kiraSecim}`] : null;
+    const L = (c, v) => (kri ? { t: typeof v === 'number' ? 'n' : 's', f: `'Kira raporları'!${c}${kri}`, v: v ?? '' } : null);
+    aoa.push([r.k, r.u, r.donem, r.fiyatTarihi, r.pd, r.dd, r.ta, r.ca, r.tl, r.cl, r.nd, r.hasilat, r.favok, r.yillik?.hasilat ?? null, r.yillik?.favok ?? null,
+      L('B', r.kiraDonem) ?? 'Bulunamadı', L('E', r.kira), L('D', r.kiraHasilat), L('G', r.kiraTespit), r.temettuYil, r.temettuLtm,
+      F(`IFERROR(${C('Kira geliri (TL)')}/${C('Hasılat - kira raporu (TL)')},"")`, r.kiraOran),
       F(`IFERROR(${C('Piyasa değeri (TL)')}/${C('Defter değeri - ana ortaklık özkaynak (TL)')},"")`, g(r.pd, r.dd)),
       F(`IFERROR(${C('Dönen varlıklar (TL)')}/${C('KV yükümlülükler (TL)')},"")`, g(r.ca, r.cl)),
       F(`IFERROR(${C('Toplam yükümlülükler (TL)')}/${C('Toplam varlıklar (TL)')},"")`, g(r.tl, r.ta)),
-      F(`IFERROR(${C('Temettü takvim yılı')}/${C('Piyasa değeri (TL)')},"")`, g(r.temettuYil, r.pd)),
-      F(`IFERROR(${C('Temettü son 12 ay')}/${C('Piyasa değeri (TL)')},"")`, g(r.temettuLtm, r.pd)),
+      F(`IFERROR(${C('Temettü takvim yılı (TL)')}/${C('Piyasa değeri (TL)')},"")`, g(r.temettuYil, r.pd)),
       F(`${C('Piyasa değeri (TL)')}+${C('Net borç (TL)')}`, r.pd + r.nd),
-      F(`IFERROR(${C('Firma değeri (TL)')}/${C('FAVÖK 12 ay')},"")`, g(r.pd + r.nd, A(12, 'favok'))),
-      ...[12, 6, 3].map(w => F(`IFERROR(${C(`Kira ${w} ay`)}/${C(`Hasılat ${w} ay`)},"")`, g(A(w, 'kira'), A(w, 'hasilat')))),
-      F(`IFERROR(${C('Kira 12 ay')}/${C('Toplam varlıklar (TL)')},"")`, g(A(12, 'kira'), r.ta)),
-      F(`IFERROR(${C('Kira 6 ay')}*2/${C('Toplam varlıklar (TL)')},"")`, g(A(6, 'kira') * 2, r.ta)),
-      F(`IFERROR(${C('Kira 3 ay')}*4/${C('Toplam varlıklar (TL)')},"")`, g(A(3, 'kira') * 4, r.ta)),
+      F(`IFERROR(${C('Firma değeri (TL)')}/${C('FAVÖK - 2025 yıllık (TL)')},"")`, g(r.pd + r.nd, r.yillik?.favok)),
       nf(r, 'kritik') || null, nf(r, 'uyari') || null, r.kiraKarar?.durum === 'bekliyor' ? 'EVET' : '', r.yeniRapor ? 'EVET' : '',
       r.flags.filter(f => f.seviye !== 'bilgi').map(f => f.metin).join(' | ').slice(0, 1000), r.rapor]);
   });
   const ws = XLSX.utils.aoa_to_sheet(aoa);
-  const fmt = (h, z) => { for (let i = 2; i <= rows.length + 1; i++) { const cell = ws[`${col[h]}${i}`]; if (cell) cell.z = z; } };
-  H.forEach(h => { if (/\(TL\)|ay$|Temettü takvim|Temettü son/.test(h) && !/\//.test(h)) fmt(h, '#,##0;(#,##0);-'); });
-  ['Yükümlülük/Varlık', 'Kira/Hasılat 12 ay', 'Kira/Hasılat 6 ay', 'Kira/Hasılat 3 ay'].forEach(h => fmt(h, '0.0%'));
-  ['Temettü verimi (takvim yılı)', 'Temettü verimi (son 12 ay)', 'Kira/Varlık 12 ay', 'Kira/Varlık 6 ay (yıllık)', 'Kira/Varlık 3 ay (yıllık)'].forEach(h => fmt(h, '0.00%'));
-  ['PD/DD', 'Cari oran', 'FD/FAVÖK 12 ay'].forEach(h => fmt(h, '0.00"x"'));
+  const fmt = (h, z) => { for (let i = 2; i <= rows.length + 1; i++) { const c = ws[`${col[h]}${i}`]; if (c) c.z = z; } };
+  H.filter(h => h.endsWith('(TL)')).forEach(h => fmt(h, '#,##0;(#,##0);-'));
+  ['Kira / Hasılat', 'Yükümlülük/Varlık'].forEach(h => fmt(h, '0.0%'));
+  fmt('Temettü verimi (takvim yılı)', '0.00%');
+  ['PD/DD', 'Cari oran', 'FD/FAVÖK (2025 yıllık)'].forEach(h => fmt(h, '0.00"x"'));
   ws['!cols'] = H.map((h, i) => ({ wch: i === 1 ? 26 : h === 'Flag özeti' ? 80 : 14 }));
-  ws['!autofilter'] = { ref: `A1:${c(H.length - 1)}${rows.length + 1}` };
+  ws['!autofilter'] = { ref: `A1:${XLSX.utils.encode_col(H.length - 1)}${rows.length + 1}` };
   XLSX.utils.book_append_sheet(wb, ws, 'Veri');
-
-  const kp = [['Kod', 'Kalem', 'Pencere (ay)', 'Yöntem', 'Son rapor (kümülatif)', 'Çıkarılan/eklenen rapor', 'TÜFE katsayısı', 'Önceki yıl aynı dönem', 'Sonuç (TL)']];
-  for (const r of rows) for (const w of PENCERELER) for (const [m, ad] of KALEMLER) {
-    const a = r.akim[w][m];
-    const i = kp.length + 1;
-    let son = { t: 'n', v: a.deger ?? 0 };
-    if (a.yontem === 'kopru') son = { t: 'n', v: a.deger, f: w === 12 ? `E${i}+F${i}*G${i}-H${i}` : `E${i}-F${i}*G${i}` };
-    kp.push([r.k, ad, w, YONTEM[a.yontem] || a.yontem, a.cari ?? null, a.yontem === 'kopru' ? a.cikan : null, a.yontem === 'kopru' ? a.kf : null, a.yontem === 'kopru' && w === 12 ? a.onceki : null, son]);
-  }
-  const wk = XLSX.utils.aoa_to_sheet(kp);
-  wk['!cols'] = [8, 12, 8, 20, 18, 18, 10, 18, 18].map(wch => ({ wch }));
-  XLSX.utils.book_append_sheet(wb, wk, 'Köprü');
+  XLSX.utils.book_append_sheet(wb, wk, 'Kira raporları');
 
   const fl = [['Kod', 'Şirket', 'Seviye', 'Tür', 'Alan', 'Açıklama']];
   for (const r of rows) for (const f of r.flags) fl.push([r.k, r.u, f.seviye, f.tur, f.alan, f.metin]);
   const wf = XLSX.utils.aoa_to_sheet(fl); wf['!cols'] = [8, 24, 9, 10, 10, 120].map(wch => ({ wch }));
   XLSX.utils.book_append_sheet(wb, wf, 'Flagler');
 
-  const kr = [['Kod', 'Konu', 'Dönem', 'Karar', 'Kalıcılık', 'Durum', 'Onaylayan', 'Tarih', 'Oluşturan', 'Notlar']];
+  const kh = [['Kod', 'Konu', 'Rapor', 'Karar', 'Kalıcılık', 'Durum', 'Onaylayan', 'Tarih', 'Oluşturan', 'Notlar']];
   for (const d of Object.values(S.durum.hafiza).sort((a, b) => a.k.localeCompare(b.k)))
-    kr.push([d.k, d.konu, d.donem, kararOzet(d).replace(/<[^>]+>/g, ''), d.kalicilik === 'kalici' ? 'kalıcı' : 'bu dönem', d.durum, d.onaylayan || '', d.tarih || '', d.olusturan || '', (d.notlar || []).map(n => `${n.kim}: ${n.metin}`).join(' | ')]);
-  const wkr = XLSX.utils.aoa_to_sheet(kr); wkr['!cols'] = [8, 24, 8, 50, 10, 11, 18, 11, 18, 60].map(wch => ({ wch }));
-  XLSX.utils.book_append_sheet(wb, wkr, 'Karar hafızası');
+    kh.push([d.k, d.konu, d.donem, kararOzet(d), d.kalicilik === 'kalici' ? 'kalıcı' : 'bu rapor', d.durum, d.onaylayan || '', d.tarih || '', d.olusturan || '', (d.notlar || []).map(n => `${n.kim}: ${n.metin}`).join(' | ')]);
+  const wkh = XLSX.utils.aoa_to_sheet(kh); wkh['!cols'] = [8, 22, 8, 40, 10, 11, 18, 11, 18, 60].map(wch => ({ wch }));
+  XLSX.utils.book_append_sheet(wb, wkh, 'Karar hafızası');
 
   const ac = [['OSG15 basit veri seti — sitedeki güncel hâl (agent katmanı ve karar hafızası uygulanmış)'], [''],
-    ['Kaynak: KAP finansal raporlar (XBRL + dipnot + faaliyet raporu), İş Yatırım (PD, temettü). Tutarlar TL, raporun dönem sonu alım gücünde (TMS 29).'],
-    ['12 ay = son rapor + yıllık × TÜFE − önceki yıl aynı dönem. 6/3 ay = son rapor − aynı yılın ara raporu × TÜFE. Köprü sayfasında sonuç sütunu formüldür.'],
-    ['Kira: karar hafızasındaki onaylı tespit (kalıcı kural ya da dönem tutarı). Onay bekleyen tespitler "Bekleyen kira kararı" sütununda işaretli.'],
-    ['Veri sayfasındaki oranlar formüldür. Temettü takvim yılı = bu yıl ödenen + kararlaşmış taksitler.'],
+    ['Kaynak: KAP finansal raporlar (XBRL + dipnot + faaliyet raporu), İş Yatırım (PD, temettü). Tutarlar raporlarda yazdığı gibi, kümülatif; TÜFE düzeltmesi ya da yıllıklandırma yok.'],
+    ['Kira: son rapor → aynı yılın ara raporları → 2025 yıllık sırasıyla kiranın bulunduğu ilk rapor. Kira/Hasılat o raporun kira ve hasılatından. Tüm raporlar "Kira raporları" sayfasında.'],
+    ['Tespit: Doğrudan = dipnotta açık kira satırı · Yorum = çok satırlı/bölüm/faaliyet raporu · Eşleme = kalem bu raporda kira adıyla geçmiyor, önceki raporlardaki tanıma göre · Karar = karar hafızası.'],
     [`Oluşturma: ${new Date().toLocaleString('tr-TR')} · veri seti ${S.veri.olusturma}`]];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ac), 'Açıklama');
   XLSX.writeFile(wb, `OSG15_GYO_Veri_${new Date().toISOString().slice(0, 10)}.xlsx`);
@@ -411,7 +352,6 @@ $('main').addEventListener('click', e => {
   if (e.target.closest('a, input, textarea, label')) return;
   const btnE = e.target.closest('button[data-e]');
   if (btnE) { e.preventDefault(); gonder(btnE.closest('form'), btnE.dataset.e); return; }
-  const pw = e.target.closest('#pencere button'); if (pw) { S.w = pw.dataset.w; return ciz(); }
   const hf = e.target.closest('#hfiltre button'); if (hf) { S.hFiltre = hf.dataset.f; return ciz(); }
   const gf = e.target.closest('#gfiltre button'); if (gf) { S.gFiltre = gf.dataset.f; return ciz(); }
   if (e.target.closest('#calistir')) return agentCalistir();
@@ -422,7 +362,6 @@ $('main').addEventListener('click', e => {
 $('main').addEventListener('change', e => {
   const f = e.target.closest('form');
   if (f && e.target.name === 'tip') f.querySelector('[data-tutar]').hidden = e.target.value !== 'tutar';
-  if (f && e.target.name === 'secim') f.querySelector('[data-deger]').hidden = e.target.value !== 'deger';
   if (e.target.id === 'sadeceFlag') { S.flag = e.target.checked; ciz(); }
 });
 $('main').addEventListener('input', e => {
